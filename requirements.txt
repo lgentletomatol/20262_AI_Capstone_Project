@@ -1,0 +1,15 @@
+build123d==0.13.0          # OCP(OpenCascade 8) 포함. 샘플 생성에도 사용
+bd_warehouse==0.4.0       # ISO 나사산 생성
+anthropic==2.3.0
+matplotlib==3.11.2
+numpy==2.5.4
+openai==3.41.0              # Qwen3.8 백엔드 (vLLM OpenAI 호환 API)
+jsonschema==4.26.0          # 도구 입력 클라이언트 검증
+PyYAML==6.0.3              # evals/cases.yaml
+
+scipy==1.18.1             # numerical constraints and sparse FEM
+gmsh==4.15.2              # isolated STEP tetrahedral mesher (local GL/X libs; see PRIMITIVES_GUIDE.txt)
+
+fastapi
+uvicorn
+pillow

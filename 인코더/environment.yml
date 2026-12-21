@@ -1,0 +1,11 @@
+name: step-encoder
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pythonocc-core=7.8.1.1
+  - numpy=1.26.4
+  - scipy=1.15.3
+  - pip
+  - pip:
+      - plotly==7.1.0

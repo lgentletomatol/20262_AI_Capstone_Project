@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STEP Agent · 14,735스텝</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">STEP Agent <span class="muted">14,735스텝</span></div>
+  <div class="health" id="health"><span class="dot"></span><span id="healthText">연결 확인 중</span></div>
+</header>
+
+<main class="layout">
+  <aside class="panel">
+    <section class="card" id="fileCard">
+      <h2>1. STEP 파일</h2>
+      <label class="drop" id="drop">
+        <input type="file" id="fileInput" accept=".step,.stp" hidden>
+        <span id="dropText">STEP 파일을 끌어 놓거나 눌러서 선택하세요</span>
+      </label>
+      <div id="fileInfo" class="hidden">
+        <div class="kv" id="fileStats"></div>
+        <div class="chips" id="featureChips"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. 수정 요청</h2>
+      <div class="sel-row">
+        <span class="muted small">선택한 면</span>
+        <div class="chips" id="selChips"><span class="muted small">3D 화면에서 면을 누르면 선택됩니다 (선택 사항)</span></div>
+      </div>
+      <textarea id="request" rows="3" placeholder="예: 이 나사 M3.5 보통 피치로 바꾸고 외형은 유지해줘"></textarea>
+      <div class="chips examples">
+        <button class="chip" data-ex="이 나사 M3.5 보통 피치로 바꾸고 외형은 유지해줘">나사 M3.5로</button>
+        <button class="chip" data-ex="이 물통을 50ml 사이즈에 맞게 바꿔줘">물통 50 ml로</button>
+        <button class="chip" data-ex="전체 크기를 1.2배로 키워줘">1.2배 확대</button>
+      </div>
+      <div class="row">
+        <button id="sendBtn" disabled>수정하기</button>
+        <button class="ghost hidden" id="cancelBtn">취소</button>
+      </div>
+      <div class="error hidden" id="submitError"></div>
+    </section>
+
+    <section class="card hidden" id="progressCard">
+      <h2>3. 진행 <span class="muted small" id="elapsed"></span></h2>
+      <ol class="phases" id="phases"></ol>
+      <div id="planBox" class="hidden">
+        <div class="muted small">계획</div>
+        <ol class="plan" id="planList"></ol>
+      </div>
+    </section>
+
+    <section class="card hidden" id="resultCard">
+      <h2>4. 결과 <span class="badge" id="verdictBadge"></span></h2>
+      <p id="summary"></p>
+      <table class="metrics" id="metrics"></table>
+      <details id="evidenceBox"><summary>판정 근거</summary><ul id="evidence"></ul><ul id="limitations" class="muted"></ul></details>
+      <div class="row wrap">
+        <button id="downloadBtn">결과 STEP 받기</button>
+        <button class="ghost" id="continueBtn" title="결과 형상을 새 입력으로 써서 이어서 수정">결과로 이어서 수정</button>
+      </div>
+      <div class="row wrap">
+        <button class="ghost small" id="acceptBtn">수락</button>
+        <button class="ghost small" id="rejectBtn">거절</button>
+        <span class="muted small" id="decisionText"></span>
+      </div>
+    </section>
+  </aside>
+
+  <section class="viewer-wrap">
+    <div class="toolbar">
+      <div class="seg" id="modeSeg">
+        <button data-mode="before" class="on">수정 전</button>
+        <button data-mode="after" disabled>수정 후</button>
+        <button data-mode="overlay" disabled>겹쳐 보기</button>
+      </div>
+      <label class="toggle"><input type="checkbox" id="highlight" checked> 바뀐 면 강조</label>
+      <label class="toggle"><input type="checkbox" id="edges" checked> 모서리</label>
+      <button class="ghost small" id="fitBtn">화면 맞춤</button>
+    </div>
+    <div class="viewer" id="viewer">
+      <div class="empty" id="viewerEmpty">STEP 파일을 올리면 여기에 3D 형상이 보입니다</div>
+      <div class="tooltip hidden" id="tooltip"></div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <details class="card renders hidden" id="renderBox">
+      <summary>4방향 렌더 (서버 이미지)</summary>
+      <div class="render-grid">
+        <figure><img id="beforePng" alt="수정 전 4방향 렌더"><figcaption>수정 전</figcaption></figure>
+        <figure><img id="afterPng" alt="수정 후 4방향 렌더"><figcaption>수정 후</figcaption></figure>
+      </div>
+    </details>
+  </section>
+</main>
+
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

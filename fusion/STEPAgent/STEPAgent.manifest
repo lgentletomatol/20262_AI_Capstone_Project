@@ -1,0 +1,13 @@
+{
+  "autodeskProduct": "Fusion",
+  "type": "addin",
+  "id": "6968c77a-9f7d-44a1-bc01-a29663969dab",
+  "author": "STEP_AGENT",
+  "description": {
+    "": "STEP_AGENT 로컬 STEP 편집 에이전트 (서버 연동)"
+  },
+  "version": "0.2.2",
+  "runOnStartup": false,
+  "supportedOS": "windows|mac",
+  "editEnabled": true
+}

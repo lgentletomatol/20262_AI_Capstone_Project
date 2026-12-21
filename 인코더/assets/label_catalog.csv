@@ -1,0 +1,201 @@
+﻿id,name_ko,family,level,observability,status,supervision,related_source_ids
+basic_shape.box,상자형,기본 입체,body,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""solid_create""]"
+basic_shape.cylinder,원통형,기본 입체,body,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""solid_create""]"
+basic_shape.cone,원뿔형,기본 입체,body,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""solid_create""]"
+basic_shape.sphere,구형,기본 입체,body,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""solid_create""]"
+basic_shape.torus,토러스형,기본 입체,body,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""solid_create""]"
+basic_shape.prism,각기둥형,기본 입체,body,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""solid_create""]"
+basic_shape.ellipsoid,타원체형,기본 입체,body,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""solid_create""]"
+hole.through_hole,관통 구멍,구멍·통로,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""solid_modify""]"
+hole.blind_hole,막힌 구멍,구멍·통로,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""solid_modify""]"
+hole.counterbore,카운터보어,구멍·통로,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""solid_modify""]"
+hole.countersink,카운터싱크,구멍·통로,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""solid_modify""]"
+hole.stepped_hole,단차 구멍,구멍·통로,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""solid_modify""]"
+hole.tapered_hole,테이퍼 구멍,구멍·통로,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""solid_modify""]"
+hole.noncircular_passage,비원형 통로,구멍·통로,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""solid_modify""]"
+hole.intersecting_holes,교차 구멍,구멍·통로,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""solid_modify""]"
+recess.pocket,포켓,포켓·홈·절삭부,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""solid_modify""]"
+recess.open_pocket,열린 포켓,포켓·홈·절삭부,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""solid_modify""]"
+recess.closed_pocket,닫힌 포켓,포켓·홈·절삭부,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""solid_modify""]"
+recess.slot,슬롯,포켓·홈·절삭부,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""solid_modify""]"
+recess.through_slot,관통 슬롯,포켓·홈·절삭부,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""solid_modify""]"
+recess.blind_slot,막힌 슬롯,포켓·홈·절삭부,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""solid_modify""]"
+recess.groove,홈,포켓·홈·절삭부,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""solid_modify""]"
+recess.annular_groove,환형 홈,포켓·홈·절삭부,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""solid_modify""]"
+recess.step,단차,포켓·홈·절삭부,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""solid_modify""]"
+recess.notch,노치,포켓·홈·절삭부,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""solid_modify""]"
+thread.internal_thread,내부 나사,실제 나사·나선,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""thread""]"
+thread.external_thread,외부 나사,실제 나사·나선,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""thread""]"
+thread.helical_ridge,나선 돌기,실제 나사·나선,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""thread""]"
+thread.helical_groove,나선 홈,실제 나사·나선,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""thread""]"
+thread.coil,코일형,실제 나사·나선,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""thread""]"
+reinforcement.boss,보스,돌출·보강,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""solid_create""]"
+reinforcement.rib,리브,돌출·보강,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""solid_create""]"
+reinforcement.web,웹,돌출·보강,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""solid_create""]"
+reinforcement.gusset,보강판,돌출·보강,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""solid_create""]"
+reinforcement.post,기둥,돌출·보강,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""solid_create""]"
+reinforcement.lug,러그,돌출·보강,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""solid_create""]"
+wall.thin_wall,박벽,벽·공동·입구,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""solid_modify""]"
+wall.shell_region,쉘형 영역,벽·공동·입구,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""solid_modify""]"
+wall.cavity,공동,벽·공동·입구,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""solid_modify""]"
+wall.cavity_wall,공동 벽,벽·공동·입구,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""solid_modify""]"
+wall.opening,입구,벽·공동·입구,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""solid_modify""]"
+wall.neck,목 부분,벽·공동·입구,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""solid_modify""]"
+wall.bottom,바닥,벽·공동·입구,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""solid_modify""]"
+wall.flange,플랜지,벽·공동·입구,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""solid_modify""]"
+transition.fillet,필렛,모서리·전이,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""solid_modify""]"
+transition.chamfer,모따기,모서리·전이,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""solid_modify""]"
+transition.variable_radius_blend,가변 반경 전이,모서리·전이,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""solid_modify""]"
+transition.full_round,완전 라운드,모서리·전이,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""solid_modify""]"
+transition.draft_region,드래프트형 경사,모서리·전이,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""solid_modify""]"
+transition.taper_region,테이퍼,모서리·전이,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""solid_modify""]"
+transition.sharp_edge,날카로운 경계,모서리·전이,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""solid_modify""]"
+transition.smooth_transition,매끄러운 전이,모서리·전이,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""solid_modify""]"
+surface.open_surface,열린 곡면,곡면·자유곡면,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""surface""]"
+surface.trimmed_surface,트림된 면,곡면·자유곡면,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""surface""]"
+surface.ruled_surface,직선 생성 곡면,곡면·자유곡면,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""surface""]"
+surface.offset_surface_pair,오프셋 관계 곡면,곡면·자유곡면,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""surface""]"
+surface.freeform_region,자유곡면 영역,곡면·자유곡면,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""surface""]"
+surface.thickened_surface,두께를 가진 곡면형 영역,곡면·자유곡면,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""surface""]"
+plastic.emboss,양각,플라스틱 형상,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""solid_create""]"
+plastic.deboss,음각,플라스틱 형상,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""solid_create""]"
+plastic.snap_fit,스냅핏,플라스틱 형상,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""solid_create""]"
+plastic.lip,립,플라스틱 형상,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""solid_create""]"
+plastic.lip_groove,립 결합 홈,플라스틱 형상,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""solid_create""]"
+plastic.rest,받침면,플라스틱 형상,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""solid_create""]"
+plastic.mounting_boss,체결 보스,플라스틱 형상,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""solid_create""]"
+sheet_metal.flat_wall,평판부,판금 형상,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""flange""]"
+sheet_metal.bend,굽힘부,판금 형상,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""fold""]"
+sheet_metal.base_flange,베이스 플랜지,판금 형상,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""flange""]"
+sheet_metal.edge_flange,엣지 플랜지,판금 형상,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""flange""]"
+sheet_metal.contour_flange,컨투어 플랜지,판금 형상,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""flange""]"
+sheet_metal.hem,접힌 테두리,판금 형상,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""hem""]"
+sheet_metal.bend_relief,굽힘 릴리프,판금 형상,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""flange""]"
+sheet_metal.corner_relief,코너 릴리프,판금 형상,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""flange""]"
+sheet_metal.seam_gap,이음 간극,판금 형상,face_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""flange""]"
+relation.linear_pattern,선형 반복,반복·대칭·연결 관계,relation,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""pattern""]"
+relation.rectangular_pattern,직사각형 반복,반복·대칭·연결 관계,relation,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""pattern""]"
+relation.circular_pattern,원형 반복,반복·대칭·연결 관계,relation,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""pattern""]"
+relation.path_pattern,경로 반복,반복·대칭·연결 관계,relation,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""pattern""]"
+relation.mirror_symmetry,거울 대칭,반복·대칭·연결 관계,relation,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""pattern""]"
+relation.repeated_feature,반복 요소,반복·대칭·연결 관계,relation,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""pattern""]"
+relation.coaxial,동축,반복·대칭·연결 관계,relation,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""pattern""]"
+relation.concentric,동심,반복·대칭·연결 관계,relation,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""pattern""]"
+relation.contact,접촉,반복·대칭·연결 관계,relation,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""pattern""]"
+relation.clearance,간극,반복·대칭·연결 관계,relation,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""pattern""]"
+assembly.solid_body,솔리드 바디,바디·조립 구성,body_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""history""]"
+assembly.surface_body,서피스 바디,바디·조립 구성,body_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""history""]"
+assembly.multiple_bodies,다중 바디,바디·조립 구성,body_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""history""]"
+assembly.assembly_occurrence,조립 인스턴스,바디·조립 구성,body_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""history""]"
+assembly.interference,간섭,바디·조립 구성,body_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""history""]"
+assembly.component_role,부품 역할,바디·조립 구성,body_set,geometric_candidate,planned_needs_public_labels_and_evaluation,[],"[""history""]"
+geometry.face.plane,plane,기하·위상 구조,face,kernel_property,kernel_inspection_not_semantic_prediction,[],[]
+geometry.face.cylinder,cylinder,기하·위상 구조,face,kernel_property,kernel_inspection_not_semantic_prediction,[],[]
+geometry.face.cone,cone,기하·위상 구조,face,kernel_property,kernel_inspection_not_semantic_prediction,[],[]
+geometry.face.sphere,sphere,기하·위상 구조,face,kernel_property,kernel_inspection_not_semantic_prediction,[],[]
+geometry.face.torus,torus,기하·위상 구조,face,kernel_property,kernel_inspection_not_semantic_prediction,[],[]
+geometry.face.bspline,bspline,기하·위상 구조,face,kernel_property,kernel_inspection_not_semantic_prediction,[],[]
+geometry.face.bezier,bezier,기하·위상 구조,face,kernel_property,kernel_inspection_not_semantic_prediction,[],[]
+geometry.edge.line,line,기하·위상 구조,edge,kernel_property,kernel_inspection_not_semantic_prediction,[],[]
+geometry.edge.circle,circle,기하·위상 구조,edge,kernel_property,kernel_inspection_not_semantic_prediction,[],[]
+geometry.edge.ellipse,ellipse,기하·위상 구조,edge,kernel_property,kernel_inspection_not_semantic_prediction,[],[]
+geometry.edge.bspline,bspline,기하·위상 구조,edge,kernel_property,kernel_inspection_not_semantic_prediction,[],[]
+geometry.edge.bezier,bezier,기하·위상 구조,edge,kernel_property,kernel_inspection_not_semantic_prediction,[],[]
+geometry.topology.vertex,vertex,기하·위상 구조,topology,kernel_property,kernel_inspection_not_semantic_prediction,[],[]
+geometry.topology.edge,edge,기하·위상 구조,topology,kernel_property,kernel_inspection_not_semantic_prediction,[],[]
+geometry.topology.wire,wire,기하·위상 구조,topology,kernel_property,kernel_inspection_not_semantic_prediction,[],[]
+geometry.topology.face,face,기하·위상 구조,topology,kernel_property,kernel_inspection_not_semantic_prediction,[],[]
+geometry.topology.shell,shell,기하·위상 구조,topology,kernel_property,kernel_inspection_not_semantic_prediction,[],[]
+geometry.topology.solid,solid,기하·위상 구조,topology,kernel_property,kernel_inspection_not_semantic_prediction,[],[]
+geometry.topology.compound,compound,기하·위상 구조,topology,kernel_property,kernel_inspection_not_semantic_prediction,[],[]
+legacy.fusion360_gallery.ExtrudeSide,ExtrudeSide,기존 학습 라벨,face,operation_hypothesis,existing_project_head_only_not_brepground_head,"[{""dataset"": ""fusion360_gallery"", ""label_index"": 0, ""label"": ""ExtrudeSide""}]",[]
+legacy.fusion360_gallery.ExtrudeEnd,ExtrudeEnd,기존 학습 라벨,face,operation_hypothesis,existing_project_head_only_not_brepground_head,"[{""dataset"": ""fusion360_gallery"", ""label_index"": 1, ""label"": ""ExtrudeEnd""}]",[]
+legacy.fusion360_gallery.CutSide,CutSide,기존 학습 라벨,face,operation_hypothesis,existing_project_head_only_not_brepground_head,"[{""dataset"": ""fusion360_gallery"", ""label_index"": 2, ""label"": ""CutSide""}]",[]
+legacy.fusion360_gallery.CutEnd,CutEnd,기존 학습 라벨,face,operation_hypothesis,existing_project_head_only_not_brepground_head,"[{""dataset"": ""fusion360_gallery"", ""label_index"": 3, ""label"": ""CutEnd""}]",[]
+legacy.fusion360_gallery.Fillet,Fillet,기존 학습 라벨,face,operation_hypothesis,existing_project_head_only_not_brepground_head,"[{""dataset"": ""fusion360_gallery"", ""label_index"": 4, ""label"": ""Fillet""}]",[]
+legacy.fusion360_gallery.Chamfer,Chamfer,기존 학습 라벨,face,operation_hypothesis,existing_project_head_only_not_brepground_head,"[{""dataset"": ""fusion360_gallery"", ""label_index"": 5, ""label"": ""Chamfer""}]",[]
+legacy.fusion360_gallery.RevolveSide,RevolveSide,기존 학습 라벨,face,operation_hypothesis,existing_project_head_only_not_brepground_head,"[{""dataset"": ""fusion360_gallery"", ""label_index"": 6, ""label"": ""RevolveSide""}]",[]
+legacy.fusion360_gallery.RevolveEnd,RevolveEnd,기존 학습 라벨,face,operation_hypothesis,existing_project_head_only_not_brepground_head,"[{""dataset"": ""fusion360_gallery"", ""label_index"": 7, ""label"": ""RevolveEnd""}]",[]
+legacy.mfinstseg.chamfer,chamfer,기존 학습 라벨,face,geometric_candidate,existing_project_head_only_not_brepground_head,"[{""dataset"": ""mfinstseg"", ""label_index"": 0, ""label"": ""chamfer""}]",[]
+legacy.mfinstseg.through_hole,through_hole,기존 학습 라벨,face,geometric_candidate,existing_project_head_only_not_brepground_head,"[{""dataset"": ""mfinstseg"", ""label_index"": 1, ""label"": ""through_hole""}]",[]
+legacy.mfinstseg.triangular_passage,triangular_passage,기존 학습 라벨,face,geometric_candidate,existing_project_head_only_not_brepground_head,"[{""dataset"": ""mfinstseg"", ""label_index"": 2, ""label"": ""triangular_passage""}]",[]
+legacy.mfinstseg.rectangular_passage,rectangular_passage,기존 학습 라벨,face,geometric_candidate,existing_project_head_only_not_brepground_head,"[{""dataset"": ""mfinstseg"", ""label_index"": 3, ""label"": ""rectangular_passage""}]",[]
+legacy.mfinstseg.6sides_passage,6sides_passage,기존 학습 라벨,face,geometric_candidate,existing_project_head_only_not_brepground_head,"[{""dataset"": ""mfinstseg"", ""label_index"": 4, ""label"": ""6sides_passage""}]",[]
+legacy.mfinstseg.triangular_through_slot,triangular_through_slot,기존 학습 라벨,face,geometric_candidate,existing_project_head_only_not_brepground_head,"[{""dataset"": ""mfinstseg"", ""label_index"": 5, ""label"": ""triangular_through_slot""}]",[]
+legacy.mfinstseg.rectangular_through_slot,rectangular_through_slot,기존 학습 라벨,face,geometric_candidate,existing_project_head_only_not_brepground_head,"[{""dataset"": ""mfinstseg"", ""label_index"": 6, ""label"": ""rectangular_through_slot""}]",[]
+legacy.mfinstseg.circular_through_slot,circular_through_slot,기존 학습 라벨,face,geometric_candidate,existing_project_head_only_not_brepground_head,"[{""dataset"": ""mfinstseg"", ""label_index"": 7, ""label"": ""circular_through_slot""}]",[]
+legacy.mfinstseg.rectangular_through_step,rectangular_through_step,기존 학습 라벨,face,geometric_candidate,existing_project_head_only_not_brepground_head,"[{""dataset"": ""mfinstseg"", ""label_index"": 8, ""label"": ""rectangular_through_step""}]",[]
+legacy.mfinstseg.2sides_through_step,2sides_through_step,기존 학습 라벨,face,geometric_candidate,existing_project_head_only_not_brepground_head,"[{""dataset"": ""mfinstseg"", ""label_index"": 9, ""label"": ""2sides_through_step""}]",[]
+legacy.mfinstseg.slanted_through_step,slanted_through_step,기존 학습 라벨,face,geometric_candidate,existing_project_head_only_not_brepground_head,"[{""dataset"": ""mfinstseg"", ""label_index"": 10, ""label"": ""slanted_through_step""}]",[]
+legacy.mfinstseg.Oring,Oring,기존 학습 라벨,face,geometric_candidate,existing_project_head_only_not_brepground_head,"[{""dataset"": ""mfinstseg"", ""label_index"": 11, ""label"": ""Oring""}]",[]
+legacy.mfinstseg.blind_hole,blind_hole,기존 학습 라벨,face,geometric_candidate,existing_project_head_only_not_brepground_head,"[{""dataset"": ""mfinstseg"", ""label_index"": 12, ""label"": ""blind_hole""}]",[]
+legacy.mfinstseg.triangular_pocket,triangular_pocket,기존 학습 라벨,face,geometric_candidate,existing_project_head_only_not_brepground_head,"[{""dataset"": ""mfinstseg"", ""label_index"": 13, ""label"": ""triangular_pocket""}]",[]
+legacy.mfinstseg.rectangular_pocket,rectangular_pocket,기존 학습 라벨,face,geometric_candidate,existing_project_head_only_not_brepground_head,"[{""dataset"": ""mfinstseg"", ""label_index"": 14, ""label"": ""rectangular_pocket""}]",[]
+legacy.mfinstseg.6sides_pocket,6sides_pocket,기존 학습 라벨,face,geometric_candidate,existing_project_head_only_not_brepground_head,"[{""dataset"": ""mfinstseg"", ""label_index"": 15, ""label"": ""6sides_pocket""}]",[]
+legacy.mfinstseg.circular_end_pocket,circular_end_pocket,기존 학습 라벨,face,geometric_candidate,existing_project_head_only_not_brepground_head,"[{""dataset"": ""mfinstseg"", ""label_index"": 16, ""label"": ""circular_end_pocket""}]",[]
+legacy.mfinstseg.rectangular_blind_slot,rectangular_blind_slot,기존 학습 라벨,face,geometric_candidate,existing_project_head_only_not_brepground_head,"[{""dataset"": ""mfinstseg"", ""label_index"": 17, ""label"": ""rectangular_blind_slot""}]",[]
+legacy.mfinstseg.v_circular_end_blind_slot,v_circular_end_blind_slot,기존 학습 라벨,face,geometric_candidate,existing_project_head_only_not_brepground_head,"[{""dataset"": ""mfinstseg"", ""label_index"": 18, ""label"": ""v_circular_end_blind_slot""}]",[]
+legacy.mfinstseg.h_circular_end_blind_slot,h_circular_end_blind_slot,기존 학습 라벨,face,geometric_candidate,existing_project_head_only_not_brepground_head,"[{""dataset"": ""mfinstseg"", ""label_index"": 19, ""label"": ""h_circular_end_blind_slot""}]",[]
+legacy.mfinstseg.triangular_blind_step,triangular_blind_step,기존 학습 라벨,face,geometric_candidate,existing_project_head_only_not_brepground_head,"[{""dataset"": ""mfinstseg"", ""label_index"": 20, ""label"": ""triangular_blind_step""}]",[]
+legacy.mfinstseg.circular_blind_step,circular_blind_step,기존 학습 라벨,face,geometric_candidate,existing_project_head_only_not_brepground_head,"[{""dataset"": ""mfinstseg"", ""label_index"": 21, ""label"": ""circular_blind_step""}]",[]
+legacy.mfinstseg.rectangular_blind_step,rectangular_blind_step,기존 학습 라벨,face,geometric_candidate,existing_project_head_only_not_brepground_head,"[{""dataset"": ""mfinstseg"", ""label_index"": 22, ""label"": ""rectangular_blind_step""}]",[]
+legacy.mfinstseg.round,round,기존 학습 라벨,face,geometric_candidate,existing_project_head_only_not_brepground_head,"[{""dataset"": ""mfinstseg"", ""label_index"": 23, ""label"": ""round""}]",[]
+legacy.mfinstseg.stock,stock,기존 학습 라벨,face,geometric_candidate,existing_project_head_only_not_brepground_head,"[{""dataset"": ""mfinstseg"", ""label_index"": 24, ""label"": ""stock""}]",[]
+context.solid_operations.extrude,extrude,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.solid_operations.revolve,revolve,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.solid_operations.sweep,sweep,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.solid_operations.loft,loft,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.solid_operations.join,join,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.solid_operations.cut,cut,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.solid_operations.intersect,intersect,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.solid_operations.boundary_fill,boundary_fill,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.direct_edit.press_pull,press_pull,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.direct_edit.offset_face,offset_face,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.direct_edit.replace_face,replace_face,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.direct_edit.delete_face,delete_face,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.direct_edit.split_face,split_face,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.direct_edit.split_body,split_body,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.direct_edit.silhouette_split,silhouette_split,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.direct_edit.move,move,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.direct_edit.rotate,rotate,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.direct_edit.scale,scale,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.direct_edit.align,align,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.surface_operations.patch,patch,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.surface_operations.ruled,ruled,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.surface_operations.offset,offset,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.surface_operations.thicken,thicken,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.surface_operations.trim,trim,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.surface_operations.untrim,untrim,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.surface_operations.extend,extend,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.surface_operations.stitch,stitch,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.surface_operations.unstitch,unstitch,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.surface_operations.merge,merge,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.surface_operations.reverse_normal,reverse_normal,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.form_operations.edit_form,edit_form,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.form_operations.insert_edge,insert_edge,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.form_operations.subdivide,subdivide,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.form_operations.crease,crease,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.form_operations.uncrease,uncrease,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.form_operations.weld,weld,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.form_operations.bridge,bridge,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.form_operations.convert_form,convert_form,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.sheet_history.unfold,unfold,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.sheet_history.refold,refold,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.sheet_history.flat_pattern,flat_pattern,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.sheet_history.sheet_metal_rule,sheet_metal_rule,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.sheet_history.bend_allowance,bend_allowance,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.sketch_reference.sketch_profile,sketch_profile,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.sketch_reference.sketch_constraint,sketch_constraint,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.sketch_reference.sketch_dimension,sketch_dimension,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.sketch_reference.construction_plane,construction_plane,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.sketch_reference.construction_axis,construction_axis,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.sketch_reference.construction_point,construction_point,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.assembly_history.joint,joint,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.assembly_history.joint_limit,joint_limit,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.assembly_history.rigid_group,rigid_group,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.assembly_history.motion_link,motion_link,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.other_metadata.cosmetic_thread,cosmetic_thread,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.other_metadata.material,material,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.other_metadata.appearance,appearance,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.other_metadata.named_parameter,named_parameter,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"
+context.other_metadata.mesh_conversion_history,mesh_conversion_history,이력·메타데이터·작업,context,not_uniquely_recoverable_from_geometry,require_evidence_or_report_unknown,[],"[""history""]"

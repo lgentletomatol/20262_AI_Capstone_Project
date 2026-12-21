@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STEP_AGENT</title>
+<style>
+  :root { --bg:#f5f6f8; --panel:#fff; --text:#1d2329; --muted:#66707a; --line:#d8dde3;
+          --accent:#2f6fde; --ok:#1f8a4c; --bad:#c23b32; --warn:#a86a00; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#1f2226; --panel:#2a2e33; --text:#e6e8eb; --muted:#9aa3ad; --line:#3a4047;
+            --accent:#5b93f0; --ok:#45b878; --bad:#e2675e; --warn:#d8a13a; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:10px; background:var(--bg); color:var(--text);
+         font:13px/1.45 -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:10px; margin-bottom:10px; }
+  .row { display:flex; gap:6px; align-items:center; }
+  .muted { color:var(--muted); font-size:12px; }
+  .dot { width:8px; height:8px; border-radius:50%; background:var(--muted); flex:none; }
+  .dot.ok { background:var(--ok); } .dot.bad { background:var(--bad); }
+  textarea, input { width:100%; font:inherit; color:var(--text); background:var(--bg);
+                    border:1px solid var(--line); border-radius:6px; padding:6px; }
+  textarea { min-height:64px; resize:vertical; }
+  button { font:inherit; border:1px solid var(--line); background:var(--panel); color:var(--text);
+           border-radius:6px; padding:5px 10px; cursor:pointer; }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  button:disabled { opacity:.5; cursor:default; }
+  details summary { cursor:pointer; color:var(--muted); font-size:12px; }
+  .badge { display:inline-block; padding:1px 8px; border-radius:10px; font-weight:600; color:#fff; }
+  .badge.succeeded { background:var(--ok); } .badge.failed, .badge.error { background:var(--bad); }
+  .badge.unverified, .badge.cancelled { background:var(--warn); }
+  ol { margin:4px 0 0; padding-left:20px; } li.cur { font-weight:600; }
+  table { width:100%; border-collapse:collapse; font-size:12px; }
+  td, th { border-bottom:1px solid var(--line); padding:3px 2px; text-align:left; vertical-align:top; }
+  .imgs { display:grid; grid-template-columns:1fr 1fr; gap:4px; margin-top:6px; }
+  .imgs img { width:100%; border:1px solid var(--line); border-radius:4px; background:#fff; }
+  .msg { padding:6px 8px; border-radius:6px; margin-top:6px; font-size:12px; white-space:pre-wrap; }
+  .msg.err { background:color-mix(in srgb, var(--bad) 14%, transparent); }
+  .msg.warn { background:color-mix(in srgb, var(--warn) 16%, transparent); }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="row"><span id="dot" class="dot"></span><strong>STEP_AGENT</strong>
+      <span id="model" class="muted" style="margin-left:auto">연결 확인 중…</span></div>
+    <details id="settings" style="margin-top:6px">
+      <summary>서버 설정</summary>
+      <div style="margin-top:6px"><label class="muted">서버 주소</label><input id="server" placeholder="https://xxxx.ngrok-free.app"></div>
+      <div style="margin-top:6px"><label class="muted">토큰 (deploy/agent_service.env)</label>
+        <input id="token" type="password" placeholder="변경할 때만 입력"></div>
+      <div class="row" style="margin-top:6px"><button id="save">저장 후 연결 확인</button><span id="ver" class="muted"></span></div>
+    </details>
+  </div>
+
+  <div class="card">
+    <div class="row"><span class="muted">대상:</span><span id="target">-</span>
+      <button id="refresh" style="margin-left:auto">선택 새로고침</button></div>
+    <textarea id="request" placeholder="예: 이 나사 M3.5 보통 피치로 바꾸고 외형은 유지해줘"></textarea>
+    <div class="row" style="margin-top:6px">
+      <button id="send" class="primary">수정 요청</button>
+      <button id="cancel" class="hidden">취소</button>
+      <span id="note" class="muted"></span>
+    </div>
+    <div id="formerr" class="msg err hidden"></div>
+  </div>
+
+  <div id="progress" class="card hidden">
+    <div class="row"><strong id="phase">대기</strong><span id="elapsed" class="muted" style="margin-left:auto"></span></div>
+    <div id="queue" class="muted"></div>
+    <div id="planbox" class="hidden"><div class="muted" id="planlabel">계획</div><ol id="plan"></ol></div>
+  </div>
+
+  <div id="result" class="card hidden">
+    <div class="row"><span id="badge" class="badge"></span><span id="rtime" class="muted" style="margin-left:auto"></span></div>
+    <div id="summary" style="margin-top:6px"></div>
+    <div id="warn" class="msg warn hidden"></div>
+    <div id="rerr" class="msg err hidden"></div>
+    <table id="measure" style="margin-top:6px"></table>
+    <details style="margin-top:6px"><summary>검사 · 근거</summary><table id="checks"></table><ul id="evidence"></ul></details>
+    <details style="margin-top:4px"><summary>실행한 도구</summary><ol id="steps"></ol></details>
+    <div class="imgs"><img id="before" alt="수정 전"><img id="after" alt="수정 후"></div>
+    <div class="row" style="margin-top:8px">
+      <button id="accept" class="primary hidden">수락</button>
+      <button id="reject" class="hidden">거절</button>
+      <button id="import" class="hidden">확인용으로 가져오기</button>
+      <button id="close" class="hidden">닫기</button>
+    </div>
+  </div>
+
+<script>
+const PHASES = {
+  setup: '준비', input_observation: '형상 분석 (인코더)', planning: '계획', planning_finished: '계획',
+  executing: '실행', failure_replanning: '재계획', final_measurements: '최종 실측', export_and_reload: '최종 실측',
+  final_geometry_difference: '최종 실측', final_request_checks: '최종 실측', final_render: '최종 실측',
+  final_qwen_review: '최종 판정', final_decision: '최종 판정', attempt_verified: '검증 완료'
+};
+const STATUS = { succeeded: '통과', failed: '실패', unverified: '미확인', error: '오류', cancelled: '취소됨' };
+const $ = id => document.getElementById(id);
+const show = (id, on) => $(id).classList.toggle('hidden', !on);
+const fmt = (x, d = 2) => (typeof x === 'number' ? x.toFixed(d) : '-');
+let running = false, startedAt = 0, timer = null;
+
+function send(action, data) {
+  return adsk.fusionSendData(action, JSON.stringify(data || {})).then(r => JSON.parse(r || '{}'));
+}
+function text(el, s) { el.textContent = s == null ? '' : String(s); }
+function li(parent, s, cls) { const e = document.createElement('li'); text(e, s); if (cls) e.className = cls; parent.appendChild(e); }
+function row(table, cells, head) {
+  const tr = document.createElement('tr');
+  cells.forEach(c => { const td = document.createElement(head ? 'th' : 'td'); text(td, c); tr.appendChild(td); });
+  table.appendChild(tr);
+}
+function error(id, e) {
+  const el = $(id);
+  if (!e) { show(id, false); return; }
+  text(el, (e.hint ? e.hint + '\n' : '') + (e.message || '') + (e.code ? ` (${e.code})` : ''));
+  show(id, true);
+}
+function setRunning(on) {
+  running = on; $('send').disabled = on; show('cancel', on);
+  if (on) { startedAt = Date.now(); timer = setInterval(() => text($('elapsed'), Math.round((Date.now() - startedAt) / 1000) + '초'), 1000); }
+  else if (timer) { clearInterval(timer); timer = null; }
+}
+function target(t) { text($('target'), t && t.ok ? `${t.body}` + (t.faces ? ` · 면 ${t.faces}개 선택` : ' · 면 선택 없음') : (t ? t.message : '-')); }
+
+const handlers = {
+  health(d) {
+    $('dot').className = 'dot ' + (d.ok && d.health.vllm_ok && d.health.adapter_ok ? 'ok' : 'bad');
+    if (d.ok) {
+      const h = d.health, p = h.profile;
+      text($('model'), `${h.checkpoint.step} · thinking ${p.enable_thinking ? '켬' : '끔'} · 계획 도구 ${p.plan_tools.length}개${p.final_decision === 'measurement' ? ' · 실측 판정' : p.review_thinking === false ? ' · 판정 thinking 끔' : ''}`
+        + (h.queue_length ? ` · 대기 ${h.queue_length}` : ''));
+    } else { text($('model'), '연결 안 됨'); error('formerr', d.error); $('settings').open = true; }
+  },
+  submitted(d) {
+    text($('note'), `작업 ${d.job_id}`);
+    const sel = (d.selection_resolution || []).map(r => `${r.ref}→${r.agent_ids.join(',')}`).join('  ');
+    text($('queue'), sel ? '선택 면: ' + sel : '');
+  },
+  progress(d) {
+    const p = d.progress || {};
+    let label = d.status === 'queued' ? `대기 중 (${(d.queue_position || 0) + 1}번째)` : (PHASES[d.phase] || d.phase || '시작');
+    if (p.attempt > 1 && d.status === 'running') label += ` · 재계획 ${p.attempt - 1}회차`;
+    if (p.tool) label += ` · ${p.tool}`;
+    text($('phase'), label);
+    if (typeof d.elapsed_seconds === 'number' && d.elapsed_seconds > 0) startedAt = Date.now() - d.elapsed_seconds * 1000;
+    if (d.plan && d.plan.steps) {
+      show('planbox', true); text($('planlabel'), `계획 (시도 ${d.plan.attempt})`);
+      const ol = $('plan'); ol.innerHTML = '';
+      d.plan.steps.forEach(s => li(ol, `${s.tool}  (${s.id})`, s.id === p.step ? 'cur' : ''));
+    }
+  },
+  finished(d) {
+    setRunning(false); show('progress', false); show('result', true);
+    const j = d.job, r = j.result || {};
+    $('badge').className = 'badge ' + j.status; text($('badge'), STATUS[j.status] || j.status);
+    text($('rtime'), r.timings ? `${Math.round(r.timings.total_seconds)}초 · 재계획 ${r.repair_calls}회` : '');
+    text($('summary'), r.verdict_detail ? r.verdict_detail.summary : (j.error ? j.error.message : ''));
+    if (d.warning) { text($('warn'), d.warning); show('warn', true); } else show('warn', false);
+    error('rerr', d.import_error ? { message: '결과 가져오기 실패: ' + d.import_error } : null);
+    const m = $('measure'); m.innerHTML = '';
+    if (r.before) {
+      const size = b => b.max.map((x, i) => (x - b.min[i]).toFixed(2)).join(' × ');
+      row(m, ['', '수정 전', '수정 후'], true);
+      row(m, ['부피 mm³', fmt(r.before.volume_mm3), fmt(r.after.volume_mm3)]);
+      row(m, ['크기 mm', size(r.before.bbox_mm), size(r.after.bbox_mm)]);
+      row(m, ['면 수', r.before.face_count, r.after.face_count]);
+      row(m, ['피처', '', (r.after.feature_ids || []).join(', ')]);
+    }
+    const c = $('checks'); c.innerHTML = '';
+    (r.checks || []).forEach(k => row(c, [k.name, k.ok === true ? '통과' : k.ok === false ? '실패' : '미확인']));
+    const ev = $('evidence'); ev.innerHTML = '';
+    ((r.verdict_detail || {}).evidence || []).forEach(e => li(ev, e));
+    ((r.verdict_detail || {}).limitations || []).forEach(e => li(ev, '한계: ' + e));
+    const st = $('steps'); st.innerHTML = '';
+    (r.executed_steps || []).forEach(s => li(st, `${s.tool} ${JSON.stringify(s.args)}${s.ok ? '' : '  ✗ ' + (s.error || '')}`));
+    $('before').src = d.before_png || ''; $('after').src = d.after_png || '';
+    show('accept', d.imported); show('reject', d.imported);
+    show('import', d.can_import); show('close', !d.imported);
+  },
+  request_failed(d) { setRunning(false); show('progress', false); error('formerr', d); text($('note'), ''); },
+};
+
+window.fusionJavaScriptHandler = {
+  handle(action, data) {
+    try { const h = handlers[action]; if (h) h(data ? JSON.parse(data) : {}); }
+    catch (e) { console.log(e); }
+    return 'OK';
+  }
+};
+
+async function act(action, data) {
+  const r = await send(action, data);
+  if (r && r.ok === false) { error(running || action === 'submit' ? 'formerr' : 'rerr', { message: r.message }); }
+  return r;
+}
+
+$('send').onclick = async () => {
+  error('formerr', null); show('result', false);
+  const request = $('request').value.trim();
+  if (!request) { error('formerr', { message: '요청을 입력하세요' }); return; }
+  setRunning(true); show('progress', true); show('planbox', false); text($('phase'), '바디 내보내는 중'); text($('queue'), '');
+  const r = await act('submit', { request });
+  if (!r || r.ok === false) { setRunning(false); show('progress', false); return; }
+  text($('note'), `${r.body} · ${(r.step_bytes / 1024).toFixed(0)} KB 전송`);
+  text($('phase'), '전송 중');
+};
+$('cancel').onclick = () => act('cancel');
+$('refresh').onclick = async () => target(await send('selection'));
+$('save').onclick = async () => { await act('save_config', { server: $('server').value, token: $('token').value }); $('token').value = ''; };
+$('accept').onclick = async () => { const r = await act('accept'); if (r.ok) { show('result', false); text($('note'), r.original_removed ? '수락: 원본 삭제됨' : '수락: 원본은 숨김 유지'); target(await send('selection')); } };
+$('reject').onclick = async () => { const r = await act('reject'); if (r.ok) { show('result', false); text($('note'), '거절: 결과 삭제, 원본 복원'); } };
+$('close').onclick = async () => { await send('reject'); show('result', false); text($('note'), ''); };
+$('import').onclick = async () => { const r = await act('import'); if (r.ok) { show('import', false); show('accept', true); show('reject', true); show('close', false); } };
+
+function boot() {
+  if (typeof adsk === 'undefined' || !adsk.fusionSendData) { setTimeout(boot, 200); return; }
+  send('init').then(r => {
+    $('server').value = r.server || ''; text($('ver'), 'Add-In ' + r.version);
+    if (!r.has_token) $('settings').open = true;
+    target(r.target);
+  });
+}
+window.addEventListener('focus', () => { if (!running && typeof adsk !== 'undefined') send('selection').then(target); });
+boot();
+</script>
+</body>
+</html>
