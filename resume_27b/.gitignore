@@ -1,0 +1,6 @@
+/work/
+/.restore-*/
+/base_model/
+/.venv/
+/.resume.lock
+*.log

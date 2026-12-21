@@ -4,6 +4,10 @@ Fusion에서 선택한 바디나 웹에서 업로드한 STEP을 자연어로 수
 
 **[최종 파이프라인 노트북](Fusion_애드온_최종_파이프라인_14735.ipynb) · [14,735스텝 LoRA](models/adapter) · [Fusion 애드온](fusion/STEPAgent) · [50건 평가 결과](evaluation/results_50.csv)**
 
+## 다른 서버에서 학습 이어가기
+
+[27B 학습 재개 패키지](resume_27b/)에 **1,900스텝 저장본, 학습 20,000건, 고정 검증 30건**과 실행 코드가 있습니다. 이 실험은 15,000스텝을 목표로 하며 아래 Fusion 추론 버전과 별개입니다. 추론만 필요한 경우 아래 명령으로 어댑터만 받으세요.
+
 ## 편집 과정
 
 ```mermaid
@@ -31,9 +35,9 @@ flowchart LR
 
 ```bash
 git lfs install
-git clone https://github.com/lgentletomatol/20262_AI_Capstone_Project.git
+GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/lgentletomatol/20262_AI_Capstone_Project.git
 cd 20262_AI_Capstone_Project
-git lfs pull
+git lfs pull --include="models/adapter/*" --exclude=""
 python3 scripts/check_release.py
 ```
 
@@ -81,4 +85,4 @@ Fusion에서는 [STEPAgent](fusion/STEPAgent) 폴더를 Scripts and Add-Ins에 �
 - [서비스 설정](step_agent/service.py), [일괄 계획](step_agent/batch_plan.py), [실행 및 검증](step_agent/batch_pipeline.py), [도구](step_agent/tools.py)
 - [형상 분석](인코더/Encoder.py)은 STEP의 실측값과 형상 그룹을 사용합니다. 사용하지 않는 외부 임베딩 가중치는 포함하지 않았습니다.
 - [학습 코드](training/)에는 합성 예제 생성, 형상 검증, 응답 단위 학습과 추가 학습 코드가 있습니다. 7,736스텝 이후 8개 라운드에서 6,999회 업데이트했습니다. 학습 원본, 캐시, 중간 체크포인트 및 외부 데이터셋은 포함하지 않아 전체 재학습에는 별도 데이터 준비가 필요합니다.
-- [어댑터 설명](models/adapter/README.md)과 [외부 구성 요소 고지](인코더/licenses/)를 참고하세요. 진행 중인 별도 학습 실험의 가중치는 포함하지 않았습니다.
+- [어댑터 설명](models/adapter/README.md)과 [외부 구성 요소 고지](인코더/licenses/)를 참고하세요. 별도 학습 실험의 저장본은 resume_27b 폴더에 있습니다.

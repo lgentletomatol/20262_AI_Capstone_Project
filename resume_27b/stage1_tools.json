@@ -1,0 +1,115 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "submit_plan",
+      "description": "Submit the entire ordered primitive program for this edit in one call.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "summary": {
+            "type": "string"
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "tool": {
+                  "type": "string",
+                  "enum": [
+                    "align_body",
+                    "analyze_draft",
+                    "apply_body",
+                    "boolean_bodies",
+                    "bspline_surface",
+                    "capacity_with_obstacles",
+                    "chamfer",
+                    "clip_body",
+                    "clip_body_plane",
+                    "constrained_circles",
+                    "constrained_polygon",
+                    "create_body",
+                    "create_path",
+                    "create_sketch",
+                    "create_sketch_frame",
+                    "curves_to_sketch",
+                    "delete_faces",
+                    "draft_body",
+                    "edit_surface_poles",
+                    "evaluate_parameters",
+                    "extract_faces",
+                    "extrude",
+                    "extrude_body",
+                    "fillet",
+                    "fit_point_surface",
+                    "helix_path",
+                    "hole",
+                    "inspect_body",
+                    "inspect_body_edges",
+                    "inspect_body_faces",
+                    "interference",
+                    "interpolate_surface_grid",
+                    "loft_body",
+                    "measure",
+                    "measure_capacity",
+                    "measure_mass",
+                    "mirror_body",
+                    "move_planar_faces",
+                    "offset_body_faces",
+                    "offset_geometry",
+                    "patch_surface",
+                    "pattern_body",
+                    "pattern_path",
+                    "press_pull",
+                    "remove_body_faces",
+                    "replace_planar_face",
+                    "revolve",
+                    "revolve_body",
+                    "round_body_edges",
+                    "sample_wall_thickness",
+                    "section_body",
+                    "section_plane",
+                    "sew_surfaces",
+                    "shell_body",
+                    "sketch_circle",
+                    "sketch_polygon",
+                    "sketch_polyline",
+                    "sketch_rectangle",
+                    "sketch_spline",
+                    "split_body_plane",
+                    "split_body_tool",
+                    "split_face",
+                    "sweep_body",
+                    "sweep_path",
+                    "thicken_surface",
+                    "thread",
+                    "transform_body",
+                    "trim_surface"
+                  ]
+                },
+                "args": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "id",
+                "tool",
+                "args"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "steps"
+        ],
+        "additionalProperties": false
+      },
+      "strict": false
+    }
+  }
+]

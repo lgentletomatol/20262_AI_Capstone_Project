@@ -1,0 +1,15 @@
+{
+  "step": 1900,
+  "stages": {
+    "1": "e82d62ccbcabac76a1ce18d7f861afbd395714d1b1bbb6019b9850b198723729",
+    "2": "3d7b1dc0447c76acb9583fd5f8d345f479365b78d2e5882932208fb39c8ba64b",
+    "extension": "81da778453113fbf611ce4ffc9d97c51bbd627458a923e3efaba2a0691b11eb1"
+  },
+  "checkpoint": {
+    "train27/step_01900/state.json": "3023c6bfe2b6d231f4cdeda2dd775b0b7264d870903d4059df27bfcf4491ca94",
+    "train27/step_01900/optimizer.pt": "e306065a87c2560cd9f85a9e54b39eed60680027531d75ef94755e76c12672ad",
+    "train27/step_01900/adapter/adapter_config.json": "c18b80bd3f474764cf0cdd143e0aae1630b05bb6286ce954bc63dde9261012f1",
+    "train27/step_01900/adapter/adapter_model.safetensors": "24eced6ef22cda019e20d7082ee5442c98af7c19284c0254bb4621dbb2a79319",
+    "train27/step_01900/adapter/README.md": "c487ecad2965198df829009e3aff4cdfcbd03d5e6d866ba2b5f32be73fe4bbcd"
+  }
+}
