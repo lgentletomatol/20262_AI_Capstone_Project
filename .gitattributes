@@ -2,3 +2,4 @@
 resume_27b/payload/*.tar.gz filter=lfs diff=lfs merge=lfs -text
 dataset_v8/payload/*.tar.gz filter=lfs diff=lfs merge=lfs -text
 dataset_v8_en/payload/*.tar.gz filter=lfs diff=lfs merge=lfs -text
+dataset_v9/payload/*.tar.gz filter=lfs diff=lfs merge=lfs -text
