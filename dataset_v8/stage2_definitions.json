@@ -1,0 +1,3536 @@
+[
+  {
+    "name": "align_body",
+    "description": "Rigidly align a source coordinate frame to target frame. Origin + z axis + x direction for each.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "source_origin": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "source_z": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "source_x": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "target_origin": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "target_z": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "target_x": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        }
+      },
+      "required": [
+        "body",
+        "source_origin",
+        "source_z",
+        "source_x",
+        "target_origin",
+        "target_z",
+        "target_x"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "analyze_draft",
+    "description": "Sample surface draft angles and pull-direction ray blockage. Signed draft=asin(normal dot pull). Grid 2..15; no global undercut/support certificate. Optional sample_format: full (default) returns each point; face_summary returns per-face sample counts, angle ranges and coordinate ranges projected onto the unit pull direction. If ranges straddle a decision threshold, request full samples.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "pull_direction": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "grid": {
+          "type": "integer"
+        },
+        "minimum_angle": {
+          "type": "number"
+        },
+        "sample_format": {
+          "type": "string",
+          "enum": [
+            "full",
+            "face_summary"
+          ]
+        }
+      },
+      "required": [
+        "body",
+        "pull_direction",
+        "grid",
+        "minimum_angle"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "apply_body",
+    "description": "Commit a temporary D* as current model after single-solid validity checks. Undo restores previous model.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "body": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "body"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "boolean_bodies",
+    "description": "Join/cut/intersect two body handles (or current). Returns D*; current unchanged.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "a": {
+          "type": "string"
+        },
+        "b": {
+          "type": "string"
+        },
+        "operation": {
+          "type": "string",
+          "enum": [
+            "join",
+            "cut",
+            "intersect"
+          ]
+        }
+      },
+      "required": [
+        "a",
+        "b",
+        "operation"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "bspline_surface",
+    "description": "Create non-rational clamped B-spline surface G* from 2..30 by 2..30 XYZ poles, degrees 1..8 less than pole counts. Uniform knot spacing. No T-spline/form topology.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "poles": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "u_degree": {
+          "type": "integer"
+        },
+        "v_degree": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "poles",
+        "u_degree",
+        "v_degree"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "capacity_with_obstacles",
+    "description": "Measure filled cavity minus explicit pump/insert solid handles; reports gross, displacement, net ml.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "axis": {
+          "type": "integer"
+        },
+        "level": {
+          "type": "number"
+        },
+        "seed": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "obstacles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "body",
+        "axis",
+        "level",
+        "seed",
+        "obstacles"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "chamfer",
+    "description": "Modify > Chamfer (Equal distance). edges 형식은 fillet과 같다.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "edges": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "distance": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "edges",
+        "distance"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "clip_body",
+    "description": "Split body at coordinate plane. axis=0/1/2 (X/Y/Z); keep below or above position. Returns immutable D* snapshot; current unchanged.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "axis": {
+          "type": "integer"
+        },
+        "position": {
+          "type": "number"
+        },
+        "side": {
+          "type": "string",
+          "enum": [
+            "below",
+            "above"
+          ]
+        }
+      },
+      "required": [
+        "body",
+        "axis",
+        "position",
+        "side"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "clip_body_plane",
+    "description": "Clip solid by arbitrary plane; negative retains dot(x-point,normal)<=0; positive retains >=0.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "point": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "normal": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "side": {
+          "type": "string",
+          "enum": [
+            "negative",
+            "positive"
+          ]
+        }
+      },
+      "required": [
+        "body",
+        "point",
+        "normal",
+        "side"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "constrained_circles",
+    "description": "Solve circles [u,v,radius] in sketch local coordinates with fixed UV construction lines. Constraints center/radius/concentric/equal_radius/tangent_external/tangent_internal/tangent_line. Each uses circle indices except tangent_line=[circle,line], values=[side +1 or -1]. Return residual, DOF; reject conflicts. Tangent/intersecting loops yield separate circle sketches, requested sketch unchanged. Local numerical solution.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "sketch": {
+          "type": "string"
+        },
+        "circles": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "center",
+                  "radius",
+                  "concentric",
+                  "equal_radius",
+                  "tangent_external",
+                  "tangent_internal",
+                  "tangent_line"
+                ]
+              },
+              "indices": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              },
+              "values": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              }
+            },
+            "required": [
+              "kind",
+              "indices",
+              "values"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "sketch",
+        "circles",
+        "lines",
+        "constraints"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "constrained_polygon",
+    "description": "Solve 2D sketch points under geometric constraints and create a closed polygon. Fixed takes [point] and [x,y]; distance takes [a,b] and [mm]; angle takes [a,b,c,d] and signed degrees. Symmetric takes [pointA,pointB,axisStart,axisEnd], no values. Reports remaining DOF; rejects conflicting/degenerate results.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "sketch": {
+          "type": "string"
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "fixed",
+                  "horizontal",
+                  "vertical",
+                  "distance",
+                  "coincident",
+                  "parallel",
+                  "perpendicular",
+                  "equal_length",
+                  "angle",
+                  "midpoint",
+                  "symmetric"
+                ]
+              },
+              "indices": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              },
+              "values": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              }
+            },
+            "required": [
+              "kind",
+              "indices",
+              "values"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "sketch",
+        "points",
+        "constraints"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "create_body",
+    "description": "Create independent OCCT primitive. box size=xyz; cylinder=[radius,0,height]; cone=[r1,r2,height]; sphere=[radius,0,0]. Does not edit current until apply_body.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "box",
+            "cylinder",
+            "cone",
+            "sphere"
+          ]
+        },
+        "origin": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "size": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "axis": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        }
+      },
+      "required": [
+        "kind",
+        "origin",
+        "size",
+        "axis"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "create_path",
+    "description": "Create immutable G* wire: polyline, interpolated spline or three-point circular arc. Arc cannot be closed.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "polyline",
+            "spline",
+            "arc"
+          ]
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "closed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "kind",
+        "points",
+        "closed"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "create_sketch",
+    "description": "Create Sketch. plane은 'XY', 'XZ', 'YZ' 또는 평면 ID(F*). offset은 Offset Plane 거리(평면 법선 방향, 보통 0). 평면 ID면 법선은 그 면의 바깥 법선이다. 스케치 ID(S*)와 법선, u/v 축을 돌려준다. 이후 곡선 도구의 점은 전역 좌표로 주고 스케치 평면에 투영된다.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "plane": {
+          "type": "string"
+        },
+        "offset": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "plane",
+        "offset"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "create_sketch_frame",
+    "description": "Create sketch on arbitrary plane with origin, normal and projected x direction.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "origin": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "normal": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "x_direction": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        }
+      },
+      "required": [
+        "origin",
+        "normal",
+        "x_direction"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "curves_to_sketch",
+    "description": "Connect coplanar G* edges (e.g. section_plane) into closed sketch loops. Reject open/nonplanar curves.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "geometry": {
+          "type": "string"
+        },
+        "sketch": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "geometry",
+        "sketch"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "delete_faces",
+    "description": "Modify > Delete Face. 면(F*)이나 피처(H/B/P/R/T)의 면을 지우고 주변 면을 연장해 메운다. 구멍·나사산을 지우면 막히고, 필렛·모따기를 지우면 날카로운 모서리로 돌아간다. 주변 면 연장이 모호하면 결과가 기대와 다를 수 있으니 added/changed를 확인한다.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "faces": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "faces"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "draft_body",
+    "description": "Draft planar/cylindrical/conical faces about neutral plane. Raw indices from inspect_body_faces, angle in degrees. OCCT failures are rejected.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "faces": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "direction_vector": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "angle": {
+          "type": "number"
+        },
+        "neutral_point": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "neutral_normal": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        }
+      },
+      "required": [
+        "body",
+        "faces",
+        "direction_vector",
+        "angle",
+        "neutral_point",
+        "neutral_normal"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "edit_surface_poles",
+    "description": "Edit zero-based control poles of a bspline_surface snapshot, return new G*. Original remains unchanged.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "surface": {
+          "type": "string"
+        },
+        "edits": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "u": {
+                "type": "integer"
+              },
+              "v": {
+                "type": "integer"
+              },
+              "point": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              }
+            },
+            "required": [
+              "u",
+              "v",
+              "point"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "surface",
+        "edits"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "evaluate_parameters",
+    "description": "Evaluate bounded numeric expression DAG without arbitrary code. References to names; + - * / **, sqrt, sin/cos/tan (radians), abs/min/max/pi. Reject cycles.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "definitions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "expression": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "expression"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "definitions"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "extract_faces",
+    "description": "Copy selected raw body faces into immutable surface G*.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "faces": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        }
+      },
+      "required": [
+        "body",
+        "faces"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "extrude",
+    "description": "Create > Extrude. 곡선 도구가 돌려준 프로필 번호로 고른다(빈 배열이면 전부). 루프 안에 든 루프는 빠진 영역이 된다(링 프로필). operation: join(살 붙이기), cut(깎기), intersect(겹친 부분만 남김). direction: positive(스케치 법선 쪽), negative(반대), symmetric(양쪽으로 distance/2씩). extent: distance 또는 all(모델 끝까지, distance 무시). 면 위 스케치에서 몸체 안쪽으로 가려면 negative.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "sketch": {
+          "type": "string"
+        },
+        "profiles": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "operation": {
+          "type": "string",
+          "enum": [
+            "join",
+            "cut",
+            "intersect"
+          ]
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "positive",
+            "negative",
+            "symmetric"
+          ]
+        },
+        "extent": {
+          "type": "string",
+          "enum": [
+            "distance",
+            "all"
+          ]
+        },
+        "distance": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "sketch",
+        "profiles",
+        "operation",
+        "direction",
+        "extent",
+        "distance"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "extrude_body",
+    "description": "Extrude one sketch profile to an independent body; signed distance along sketch normal. Returns D*.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "sketch": {
+          "type": "string"
+        },
+        "profile": {
+          "type": "integer"
+        },
+        "distance": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "sketch",
+        "profile",
+        "distance"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "fillet",
+    "description": "Modify > Fillet (Constant radius). edges는 [면 ID, 면 ID] 쌍의 목록이고 각 쌍은 두 면(피처면 그 피처의 면들)이 만나는 모서리 전부를 뜻한다. 두 번째에 '*'를 주면 첫 면의 모든 모서리, 같은 ID를 두 번 주면 그 피처 안쪽 모서리.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "edges": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "radius": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "edges",
+        "radius"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "fit_point_surface",
+    "description": "Fit 4..20000 XYZ samples to plane, sphere or cylinder; cylinder axis supplied. Reject max residual above tolerance mm. Plane returns convex-hull G*, sphere/cylinder full D* primitive.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "points": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "plane",
+            "sphere",
+            "cylinder"
+          ]
+        },
+        "axis": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "tolerance": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "points",
+        "kind",
+        "axis",
+        "tolerance"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "helix_path",
+    "description": "Create true cylindrical helical G* path, positive pitch/radius, <=100 turns; reports start/end. Use sweep_path to make coil.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "origin": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "axis": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "radius": {
+          "type": "number"
+        },
+        "pitch": {
+          "type": "number"
+        },
+        "turns": {
+          "type": "number"
+        },
+        "hand": {
+          "type": "string",
+          "enum": [
+            "right",
+            "left"
+          ]
+        }
+      },
+      "required": [
+        "origin",
+        "axis",
+        "radius",
+        "pitch",
+        "turns",
+        "hand"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "hole",
+    "description": "Create > Hole (Simple, 평평한 바닥). 평면 F* 위 centers 점들(전역 좌표, 그 면 위)에서 면 안쪽으로 뚫는다. extent: distance(깊이 depth) 또는 all(관통, depth 무시).",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "face": {
+          "type": "string"
+        },
+        "centers": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "diameter": {
+          "type": "number"
+        },
+        "extent": {
+          "type": "string",
+          "enum": [
+            "distance",
+            "all"
+          ]
+        },
+        "depth": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "face",
+        "centers",
+        "diameter",
+        "extent",
+        "depth"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "inspect_body",
+    "description": "Classify and measure current, D* solid, G* surface/curve or TM* triangle mesh. Reports representation and possible next tools. Surface/mesh volume is null; mesh closure is not a solid validity certificate. Units mm, mm², mm³.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "body": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "body"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "inspect_body_edges",
+    "description": "Return raw edge indices, measured lengths and samples for immutable body.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "body": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "body"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "inspect_body_faces",
+    "description": "Read all raw face indices of a body snapshot; indices differ from agent F IDs.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "body": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "body"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "interference",
+    "description": "Measure common solid volume and minimum separation between bodies.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "a": {
+          "type": "string"
+        },
+        "b": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "a",
+        "b"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "interpolate_surface_grid",
+    "description": "Interpolate an ordered 4..30 by 4..30 grid of 3D samples into a B-spline surface G*. Verify sample-to-surface distance <=.001 mm.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "points": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      },
+      "required": [
+        "points"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "loft_body",
+    "description": "Loft 2+ closed sections into solid D*. One profile per sketch; use separate inner loft and cut for hollow loft.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "sketches": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "profiles": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "ruled": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "sketches",
+        "profiles",
+        "ruled"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "measure",
+    "description": "Inspect > Measure. a와 b 사이 최소 거리, 두 평면이면 각도와 평면 간 거리, 두 축(H/B/T)이면 축 각도와 축 간 거리. b를 빈 문자열로 주면 a의 치수만 돌려준다.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "a": {
+          "type": "string"
+        },
+        "b": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "a",
+        "b"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "measure_capacity",
+    "description": "Measure internal empty space, not material volume. axis=0/1/2, level=fill plane, seed=point inside liquid. Rejects cavities open to outside. ml=mm³/1000. Returns cavity body D* for further measurements.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "axis": {
+          "type": "integer"
+        },
+        "level": {
+          "type": "number"
+        },
+        "seed": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        }
+      },
+      "required": [
+        "body",
+        "axis",
+        "level",
+        "seed"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "measure_mass",
+    "description": "Measure solid volume, surface area, center of mass and inertia with explicit density in g/cm3. No assumed material.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "density_g_cm3": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "body",
+        "density_g_cm3"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "mirror_body",
+    "description": "Mirror a body about a plane defined by point and normal; returns D*.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "point": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "normal": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        }
+      },
+      "required": [
+        "body",
+        "point",
+        "normal"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "move_planar_faces",
+    "description": "Move/rotate selected supporting planes and rebuild convex all-planar solid. Rejects nonconvex and curved solids. No current edit until apply_body.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "faces": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "translation": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "axis_point": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "axis_direction": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "angle": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "body",
+        "faces",
+        "translation",
+        "axis_point",
+        "axis_direction",
+        "angle"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "offset_body_faces",
+    "description": "Offset selected snapshot faces by signed normal distance; extends/intersects neighbors through OCCT offset kernel. Returns D*, rejects invalid results.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "faces": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "distance": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "body",
+        "faces",
+        "distance"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "offset_geometry",
+    "description": "Signed offset of surface G* or solid D*, with arc or intersection joins. Returns G* for surfaces or D* for solids.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "geometry": {
+          "type": "string"
+        },
+        "distance": {
+          "type": "number"
+        },
+        "join": {
+          "type": "string",
+          "enum": [
+            "arc",
+            "intersection"
+          ]
+        }
+      },
+      "required": [
+        "geometry",
+        "distance",
+        "join"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "patch_surface",
+    "description": "Fill closed G* wire. planar=true for planar exact patch; false for OCCT C0 boundary filling.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "boundary": {
+          "type": "string"
+        },
+        "planar": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "boundary",
+        "planar"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "pattern_body",
+    "description": "Pattern 1..100 body instances; translation and rotation angle are per-instance increments. Returns compound D*; boolean union before single-solid apply_body.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "translation": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "axis_point": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "axis_direction": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "angle": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "body",
+        "count",
+        "translation",
+        "axis_point",
+        "axis_direction",
+        "angle"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "pattern_path",
+    "description": "Place 2..100 body copies at equal arc-length positions along G* path; includes open endpoints, avoids duplicate closed endpoint. Map origin to each position; optionally align forward vector with tangent.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "origin": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "forward": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "align_tangent": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "body",
+        "path",
+        "count",
+        "origin",
+        "forward",
+        "align_tangent"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "press_pull",
+    "description": "Modify > Press Pull. 평면(F*)은 바깥 법선 방향으로 distance 이동(+ 살 붙임, - 깎음), 구멍(H*)은 벽을 distance만큼 안쪽으로 옮긴다(지름이 2*distance 줄어듦, -면 구멍이 커짐). 여러 면에 같은 거리를 차례로 적용한다. 접선 필렛이 붙은 평면은 단차가 생기므로 거부된다.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "faces": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "distance": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "faces",
+        "distance"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "remove_body_faces",
+    "description": "Remove selected raw faces and heal neighboring surfaces using OCCT defeaturing. Returns D*; fails if no faces removed.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "faces": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        }
+      },
+      "required": [
+        "body",
+        "faces"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "replace_planar_face",
+    "description": "Replace supporting plane and extend/trim neighbors of a convex all-planar solid. Rejects curved/nonconvex input. normal must face outward.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "face": {
+          "type": "integer"
+        },
+        "point": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "normal": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        }
+      },
+      "required": [
+        "body",
+        "face",
+        "point",
+        "normal"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "revolve",
+    "description": "Create > Revolve. 프로필을 axis_point를 지나는 axis_direction 축 둘레로 angle도(360이면 한 바퀴) 회전한다. 프로필이 축을 가로지르면 안 된다. 모따기 원뿔, 홈, 카운터싱크 등에 쓴다.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "sketch": {
+          "type": "string"
+        },
+        "profiles": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "operation": {
+          "type": "string",
+          "enum": [
+            "join",
+            "cut",
+            "intersect"
+          ]
+        },
+        "axis_point": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "axis_direction": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "angle": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "sketch",
+        "profiles",
+        "operation",
+        "axis_point",
+        "axis_direction",
+        "angle"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "revolve_body",
+    "description": "Revolve one sketch profile into independent body D*.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "sketch": {
+          "type": "string"
+        },
+        "profile": {
+          "type": "integer"
+        },
+        "axis_point": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "axis_direction": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "angle": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "sketch",
+        "profile",
+        "axis_point",
+        "axis_direction",
+        "angle"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "round_body_edges",
+    "description": "Constant fillet radius or equal-distance chamfer on snapshot edge indices; returns D*.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "fillet",
+            "chamfer"
+          ]
+        },
+        "size": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "body",
+        "edges",
+        "kind",
+        "size"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "sample_wall_thickness",
+    "description": "Sample inward-normal thickness over face UV grids (2..15). Reports minimum sampled thickness, never certifies global minimum.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "grid": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "body",
+        "grid"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "section_body",
+    "description": "Intersect body with coordinate plane and return sampled section curves for inspection; not capacity integration.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "axis": {
+          "type": "integer"
+        },
+        "position": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "body",
+        "axis",
+        "position"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "section_plane",
+    "description": "Arbitrary plane section returns G* edge compound and sampled curves.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "point": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "normal": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        }
+      },
+      "required": [
+        "body",
+        "point",
+        "normal"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "sew_surfaces",
+    "description": "Sew surface G* handles. tolerance in (0,0.1] mm. make_solid requires exactly one closed orientable shell.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "surfaces": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tolerance": {
+          "type": "number"
+        },
+        "make_solid": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "surfaces",
+        "tolerance",
+        "make_solid"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "shell_body",
+    "description": "Shell solid by removing face indices from inspect_body_faces. Negative thickness=inward; positive=outward. Returns D*.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "remove_faces": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "thickness": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "body",
+        "remove_faces",
+        "thickness"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "sketch_circle",
+    "description": "Sketch > Center Diameter Circle.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "sketch": {
+          "type": "string"
+        },
+        "center": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "diameter": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "sketch",
+        "center",
+        "diameter"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "sketch_polygon",
+    "description": "Sketch > Polygon. inscribed=true면 꼭짓점이 반지름 원 위(Inscribed), false면 변이 원에 접한다(Circumscribed: 육각 맞변 s는 radius=s/2). angle은 u축에서 첫 꼭짓점까지 각도(도).",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "sketch": {
+          "type": "string"
+        },
+        "center": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "sides": {
+          "type": "integer"
+        },
+        "radius": {
+          "type": "number"
+        },
+        "inscribed": {
+          "type": "boolean"
+        },
+        "angle": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "sketch",
+        "center",
+        "sides",
+        "radius",
+        "inscribed",
+        "angle"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "sketch_polyline",
+    "description": "Sketch > Line. 점들을 차례로 잇고 마지막 점을 첫 점에 이어 닫는다(회전용 단면 등).",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "sketch": {
+          "type": "string"
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      "required": [
+        "sketch",
+        "points"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "sketch_rectangle",
+    "description": "Sketch > 2-Point Rectangle. 두 맞꼭짓점(전역 좌표). 변은 스케치 u/v 축과 나란하다.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "sketch": {
+          "type": "string"
+        },
+        "corner1": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "corner2": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        }
+      },
+      "required": [
+        "sketch",
+        "corner1",
+        "corner2"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "sketch_spline",
+    "description": "Add a closed periodic interpolating spline to sketch. 3..200 world points, projected onto plane.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "sketch": {
+          "type": "string"
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      "required": [
+        "sketch",
+        "points"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "split_body_plane",
+    "description": "Split solid into both sides of arbitrary plane, return D* for each side, verify volume conservation.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "point": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "normal": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        }
+      },
+      "required": [
+        "body",
+        "point",
+        "normal"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "split_body_tool",
+    "description": "Split body with solid D* or surface G*, return independent D* pieces; verify conserved volume.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "tool": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "body",
+        "tool"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "split_face",
+    "description": "Split a selected snapshot face by on-face G* wire; volume preserved, returns D*.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "face": {
+          "type": "integer"
+        },
+        "path": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "body",
+        "face",
+        "path"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "sweep_body",
+    "description": "Sweep sketch profile along open polyline path in world coordinates; path starts on section plane. Returns D*.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "sketch": {
+          "type": "string"
+        },
+        "profile": {
+          "type": "integer"
+        },
+        "path": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      "required": [
+        "sketch",
+        "profile",
+        "path"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "sweep_path",
+    "description": "Sweep one closed sketch loop along a G* curve/helix to D*. Profile must be placed at path start; frenet=false uses corrected Frenet.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "sketch": {
+          "type": "string"
+        },
+        "profile": {
+          "type": "integer"
+        },
+        "path": {
+          "type": "string"
+        },
+        "frenet": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "sketch",
+        "profile",
+        "path",
+        "frenet"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "thicken_surface",
+    "description": "Thicken open face/shell G* into solid D*. Signed thickness; invalid outputs rejected. OCCT offset self-intersection limits apply.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "surface": {
+          "type": "string"
+        },
+        "thickness": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "surface",
+        "thickness"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "thread",
+    "description": "Create > Thread (Modeled, ISO Metric profile). face가 구멍(H*)이면 암나사, 보스(B*)면 수나사. nominal_diameter는 호칭경(M3.5면 3.5), pitch 0이면 ISO 보통 피치. length 0이면 원통 전체, 아니면 구멍 입구(axis_out 쪽 끝)나 보스 윗면에서부터 그 길이. 원통 지름은 골지름~호칭경 사이여야 하고(암나사는 탭 드릴 지름 = 호칭경 - 피치가 무난), 결과 원통은 규격 치수로 맞춰진다. 이미 나사산(T*)이 있는 원통은 먼저 메워서 평범한 구멍/축으로 만든 뒤 쓴다.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "face": {
+          "type": "string"
+        },
+        "nominal_diameter": {
+          "type": "number"
+        },
+        "pitch": {
+          "type": "number"
+        },
+        "hand": {
+          "type": "string",
+          "enum": [
+            "right",
+            "left"
+          ]
+        },
+        "length": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "face",
+        "nominal_diameter",
+        "pitch",
+        "hand",
+        "length"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "transform_body",
+    "description": "Move/rotate/scale body snapshot; positive xyz scale about axis_point, then rotation degrees, then translation. Identity scale=[1,1,1]. Returns D*. Preserve neck by clipping and moving only lower body.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "translation": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "axis_point": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "axis_direction": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "angle": {
+          "type": "number"
+        },
+        "scale": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        }
+      },
+      "required": [
+        "body",
+        "translation",
+        "axis_point",
+        "axis_direction",
+        "angle",
+        "scale"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "trim_surface",
+    "description": "Trim surface G* by solid D*: keep inside or outside material. Returns G*.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "surface": {
+          "type": "string"
+        },
+        "tool": {
+          "type": "string"
+        },
+        "keep": {
+          "type": "string",
+          "enum": [
+            "inside",
+            "outside"
+          ]
+        }
+      },
+      "required": [
+        "surface",
+        "tool",
+        "keep"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "compose_create_body_boolean",
+    "description": "create_body Then boolean_bodies . pN_ arguments belong to step N. Returns body. Commit with apply_body.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "p1_axis": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "p1_kind": {
+          "type": "string",
+          "enum": [
+            "box",
+            "cylinder",
+            "cone",
+            "sphere"
+          ]
+        },
+        "p1_origin": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "p1_size": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "p2_a": {
+          "type": "string"
+        },
+        "p2_operation": {
+          "type": "string",
+          "enum": [
+            "join",
+            "cut",
+            "intersect"
+          ]
+        }
+      },
+      "required": [
+        "p1_axis",
+        "p1_kind",
+        "p1_origin",
+        "p1_size",
+        "p2_a",
+        "p2_operation"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "compose_create_body_mirror_body_boolean",
+    "description": "create_body Then mirror_body Then boolean_bodies . pN_ arguments belong to step N. Returns body. Commit with apply_body.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "p1_axis": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "p1_kind": {
+          "type": "string",
+          "enum": [
+            "box",
+            "cylinder",
+            "cone",
+            "sphere"
+          ]
+        },
+        "p1_origin": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "p1_size": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "p2_normal": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "p2_point": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "p3_a": {
+          "type": "string"
+        },
+        "p3_operation": {
+          "type": "string",
+          "enum": [
+            "join",
+            "cut",
+            "intersect"
+          ]
+        }
+      },
+      "required": [
+        "p1_axis",
+        "p1_kind",
+        "p1_origin",
+        "p1_size",
+        "p2_normal",
+        "p2_point",
+        "p3_a",
+        "p3_operation"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "compose_create_body_transform_body_boolean",
+    "description": "create_body Then transform_body Then boolean_bodies . pN_ arguments belong to step N. Returns body. Commit with apply_body.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "p1_axis": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "p1_kind": {
+          "type": "string",
+          "enum": [
+            "box",
+            "cylinder",
+            "cone",
+            "sphere"
+          ]
+        },
+        "p1_origin": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "p1_size": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "p2_angle": {
+          "type": "number"
+        },
+        "p2_axis_direction": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "p2_axis_point": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "p2_scale": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "p2_translation": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "p3_a": {
+          "type": "string"
+        },
+        "p3_operation": {
+          "type": "string",
+          "enum": [
+            "join",
+            "cut",
+            "intersect"
+          ]
+        }
+      },
+      "required": [
+        "p1_axis",
+        "p1_kind",
+        "p1_origin",
+        "p1_size",
+        "p2_angle",
+        "p2_axis_direction",
+        "p2_axis_point",
+        "p2_scale",
+        "p2_translation",
+        "p3_a",
+        "p3_operation"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "compose_create_sketch_frame_sketch_rectangle_extrude_body_boolean",
+    "description": "create_sketch_frame Then sketch_rectangle Then extrude_body Then boolean_bodies . pN_ arguments belong to step N. Returns body. Commit with apply_body.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "p1_normal": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "p1_origin": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "p1_x_direction": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "p2_corner1": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "p2_corner2": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "p3_distance": {
+          "type": "number"
+        },
+        "p3_profile": {
+          "type": "integer"
+        },
+        "p4_a": {
+          "type": "string"
+        },
+        "p4_operation": {
+          "type": "string",
+          "enum": [
+            "join",
+            "cut",
+            "intersect"
+          ]
+        }
+      },
+      "required": [
+        "p1_normal",
+        "p1_origin",
+        "p1_x_direction",
+        "p2_corner1",
+        "p2_corner2",
+        "p3_distance",
+        "p3_profile",
+        "p4_a",
+        "p4_operation"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "compose_create_sketch_frame_sketch_circle_extrude_body_boolean",
+    "description": "create_sketch_frame Then sketch_circle Then extrude_body Then boolean_bodies . pN_ arguments belong to step N. Returns body. Commit with apply_body.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "p1_normal": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "p1_origin": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "p1_x_direction": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "p2_center": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "p2_diameter": {
+          "type": "number"
+        },
+        "p3_distance": {
+          "type": "number"
+        },
+        "p3_profile": {
+          "type": "integer"
+        },
+        "p4_a": {
+          "type": "string"
+        },
+        "p4_operation": {
+          "type": "string",
+          "enum": [
+            "join",
+            "cut",
+            "intersect"
+          ]
+        }
+      },
+      "required": [
+        "p1_normal",
+        "p1_origin",
+        "p1_x_direction",
+        "p2_center",
+        "p2_diameter",
+        "p3_distance",
+        "p3_profile",
+        "p4_a",
+        "p4_operation"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "compose_create_sketch_sketch_circle_extrude_body_boolean",
+    "description": "create_sketch Then sketch_circle Then extrude_body Then boolean_bodies . pN_ arguments belong to step N. Returns body. Commit with apply_body.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "p1_offset": {
+          "type": "number"
+        },
+        "p1_plane": {
+          "type": "string"
+        },
+        "p2_center": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "p2_diameter": {
+          "type": "number"
+        },
+        "p3_distance": {
+          "type": "number"
+        },
+        "p3_profile": {
+          "type": "integer"
+        },
+        "p4_a": {
+          "type": "string"
+        },
+        "p4_operation": {
+          "type": "string",
+          "enum": [
+            "join",
+            "cut",
+            "intersect"
+          ]
+        }
+      },
+      "required": [
+        "p1_offset",
+        "p1_plane",
+        "p2_center",
+        "p2_diameter",
+        "p3_distance",
+        "p3_profile",
+        "p4_a",
+        "p4_operation"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "compose_create_sketch_sketch_rectangle_extrude_body_boolean",
+    "description": "create_sketch Then sketch_rectangle Then extrude_body Then boolean_bodies . pN_ arguments belong to step N. Returns body. Commit with apply_body.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "p1_offset": {
+          "type": "number"
+        },
+        "p1_plane": {
+          "type": "string"
+        },
+        "p2_corner1": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "p2_corner2": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "p3_distance": {
+          "type": "number"
+        },
+        "p3_profile": {
+          "type": "integer"
+        },
+        "p4_a": {
+          "type": "string"
+        },
+        "p4_operation": {
+          "type": "string",
+          "enum": [
+            "join",
+            "cut",
+            "intersect"
+          ]
+        }
+      },
+      "required": [
+        "p1_offset",
+        "p1_plane",
+        "p2_corner1",
+        "p2_corner2",
+        "p3_distance",
+        "p3_profile",
+        "p4_a",
+        "p4_operation"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "compose_fit_point_surface_boolean",
+    "description": "fit_point_surface Then boolean_bodies . pN_ arguments belong to step N. Returns body. Commit with apply_body.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "p1_axis": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "p1_kind": {
+          "type": "string",
+          "enum": [
+            "plane",
+            "sphere",
+            "cylinder"
+          ]
+        },
+        "p1_points": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "p1_tolerance": {
+          "type": "number"
+        },
+        "p2_a": {
+          "type": "string"
+        },
+        "p2_operation": {
+          "type": "string",
+          "enum": [
+            "join",
+            "cut",
+            "intersect"
+          ]
+        }
+      },
+      "required": [
+        "p1_axis",
+        "p1_kind",
+        "p1_points",
+        "p1_tolerance",
+        "p2_a",
+        "p2_operation"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "compose_face_thickness",
+    "description": "inspect_body_faces -> extract_faces -> thicken_surface. pN_ arguments belong to step N. Returns body. Commit with apply_body.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "p1_body": {
+          "type": "string"
+        },
+        "p2_body": {
+          "type": "string"
+        },
+        "p2_faces": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "p3_thickness": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "p1_body",
+        "p2_body",
+        "p2_faces",
+        "p3_thickness"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "compose_mirrored_pattern",
+    "description": "create_body -> pattern_body -> mirror_body -> boolean_bodies -> boolean_bodies. pN_ arguments belong to step N. Returns body. Commit with apply_body.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "p1_kind": {
+          "type": "string",
+          "enum": [
+            "box",
+            "cylinder",
+            "cone",
+            "sphere"
+          ]
+        },
+        "p1_origin": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "p1_size": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "p1_axis": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "p2_count": {
+          "type": "integer"
+        },
+        "p2_translation": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "p2_axis_point": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "p2_axis_direction": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "p2_angle": {
+          "type": "number"
+        },
+        "p3_point": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "p3_normal": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "p4_a": {
+          "type": "string"
+        },
+        "p4_operation": {
+          "type": "string",
+          "enum": [
+            "join",
+            "cut",
+            "intersect"
+          ]
+        },
+        "p5_operation": {
+          "type": "string",
+          "enum": [
+            "join",
+            "cut",
+            "intersect"
+          ]
+        }
+      },
+      "required": [
+        "p1_axis",
+        "p1_kind",
+        "p1_origin",
+        "p1_size",
+        "p2_angle",
+        "p2_axis_direction",
+        "p2_axis_point",
+        "p2_count",
+        "p2_translation",
+        "p3_normal",
+        "p3_point",
+        "p4_a",
+        "p4_operation",
+        "p5_operation"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "compose_circular_loft",
+    "description": "create_sketch -> sketch_circle -> create_sketch -> sketch_circle -> loft_body. pN_ arguments belong to step N. Returns body. Commit with apply_body.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "p1_plane": {
+          "type": "string"
+        },
+        "p1_offset": {
+          "type": "number"
+        },
+        "p2_center": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "p2_diameter": {
+          "type": "number"
+        },
+        "p3_plane": {
+          "type": "string"
+        },
+        "p3_offset": {
+          "type": "number"
+        },
+        "p4_center": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "p4_diameter": {
+          "type": "number"
+        },
+        "p5_profiles": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "p5_ruled": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "p1_offset",
+        "p1_plane",
+        "p2_center",
+        "p2_diameter",
+        "p3_offset",
+        "p3_plane",
+        "p4_center",
+        "p4_diameter",
+        "p5_profiles",
+        "p5_ruled"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "compose_constrained_boss",
+    "description": "create_sketch -> constrained_circles -> extrude_body -> boolean_bodies. pN_ arguments belong to step N. Returns body. Commit with apply_body.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "p1_plane": {
+          "type": "string"
+        },
+        "p1_offset": {
+          "type": "number"
+        },
+        "p2_circles": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "p2_lines": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "p2_constraints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "center",
+                  "radius",
+                  "concentric",
+                  "equal_radius",
+                  "tangent_external",
+                  "tangent_internal",
+                  "tangent_line"
+                ]
+              },
+              "indices": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              },
+              "values": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              }
+            },
+            "required": [
+              "kind",
+              "indices",
+              "values"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "p3_profile": {
+          "type": "integer"
+        },
+        "p3_distance": {
+          "type": "number"
+        },
+        "p4_a": {
+          "type": "string"
+        },
+        "p4_operation": {
+          "type": "string",
+          "enum": [
+            "join",
+            "cut",
+            "intersect"
+          ]
+        }
+      },
+      "required": [
+        "p1_offset",
+        "p1_plane",
+        "p2_circles",
+        "p2_constraints",
+        "p2_lines",
+        "p3_distance",
+        "p3_profile",
+        "p4_a",
+        "p4_operation"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "compose_spline_thickness",
+    "description": "bspline_surface -> edit_surface_poles -> thicken_surface. pN_ arguments belong to step N. Returns body. Commit with apply_body.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "p1_poles": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "p1_u_degree": {
+          "type": "integer"
+        },
+        "p1_v_degree": {
+          "type": "integer"
+        },
+        "p2_edits": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "u": {
+                "type": "integer"
+              },
+              "v": {
+                "type": "integer"
+              },
+              "point": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              }
+            },
+            "required": [
+              "u",
+              "v",
+              "point"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "p3_thickness": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "p1_poles",
+        "p1_u_degree",
+        "p1_v_degree",
+        "p2_edits",
+        "p3_thickness"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "compose_constrained_rib",
+    "description": "create_sketch -> constrained_polygon -> extrude_body -> boolean_bodies. pN_ arguments belong to step N. Returns body. Commit with apply_body.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "p1_plane": {
+          "type": "string"
+        },
+        "p1_offset": {
+          "type": "number"
+        },
+        "p2_points": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "p2_constraints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "fixed",
+                  "horizontal",
+                  "vertical",
+                  "distance",
+                  "coincident",
+                  "parallel",
+                  "perpendicular",
+                  "equal_length",
+                  "angle",
+                  "midpoint",
+                  "symmetric"
+                ]
+              },
+              "indices": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              },
+              "values": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              }
+            },
+            "required": [
+              "kind",
+              "indices",
+              "values"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "p3_profile": {
+          "type": "integer"
+        },
+        "p3_distance": {
+          "type": "number"
+        },
+        "p4_a": {
+          "type": "string"
+        },
+        "p4_operation": {
+          "type": "string",
+          "enum": [
+            "join",
+            "cut",
+            "intersect"
+          ]
+        }
+      },
+      "required": [
+        "p1_offset",
+        "p1_plane",
+        "p2_constraints",
+        "p2_points",
+        "p3_distance",
+        "p3_profile",
+        "p4_a",
+        "p4_operation"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "compose_section_extrusion",
+    "description": "section_plane -> create_sketch_frame -> curves_to_sketch -> extrude_body. pN_ arguments belong to step N. Returns body. Commit with apply_body.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "p1_body": {
+          "type": "string"
+        },
+        "p1_point": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "p1_normal": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "p2_origin": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "p2_normal": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "p2_x_direction": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "p4_profile": {
+          "type": "integer"
+        },
+        "p4_distance": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "p1_body",
+        "p1_normal",
+        "p1_point",
+        "p2_normal",
+        "p2_origin",
+        "p2_x_direction",
+        "p4_distance",
+        "p4_profile"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "compose_thread_replacement",
+    "description": "delete_faces -> hole -> thread. pN_ arguments belong to step N. Modifies the active solid, automatically threading the new hole. No apply_body.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "p1_faces": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "p2_face": {
+          "type": "string"
+        },
+        "p2_centers": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "p2_diameter": {
+          "type": "number"
+        },
+        "p2_extent": {
+          "type": "string",
+          "enum": [
+            "distance",
+            "all"
+          ]
+        },
+        "p2_depth": {
+          "type": "number"
+        },
+        "p3_nominal_diameter": {
+          "type": "number"
+        },
+        "p3_pitch": {
+          "type": "number"
+        },
+        "p3_hand": {
+          "type": "string",
+          "enum": [
+            "right",
+            "left"
+          ]
+        },
+        "p3_length": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "p1_faces",
+        "p2_centers",
+        "p2_depth",
+        "p2_diameter",
+        "p2_extent",
+        "p2_face",
+        "p3_hand",
+        "p3_length",
+        "p3_nominal_diameter",
+        "p3_pitch"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "compose_path_sweep",
+    "description": "create_path -> create_sketch_frame -> sketch_circle -> sweep_path. pN_ arguments belong to step N. Returns body. Commit with apply_body.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "p1_kind": {
+          "type": "string",
+          "enum": [
+            "polyline",
+            "spline",
+            "arc"
+          ]
+        },
+        "p1_points": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "p1_closed": {
+          "type": "boolean"
+        },
+        "p2_origin": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "p2_normal": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "p2_x_direction": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "p3_center": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "p3_diameter": {
+          "type": "number"
+        },
+        "p4_profile": {
+          "type": "integer"
+        },
+        "p4_frenet": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "p1_closed",
+        "p1_kind",
+        "p1_points",
+        "p2_normal",
+        "p2_origin",
+        "p2_x_direction",
+        "p3_center",
+        "p3_diameter",
+        "p4_frenet",
+        "p4_profile"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "compose_patch_thickness",
+    "description": "create_path -> patch_surface -> thicken_surface. pN_ arguments belong to step N. Returns body. Commit with apply_body.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "p1_kind": {
+          "type": "string",
+          "enum": [
+            "polyline",
+            "spline",
+            "arc"
+          ]
+        },
+        "p1_points": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "p1_closed": {
+          "type": "boolean"
+        },
+        "p2_planar": {
+          "type": "boolean"
+        },
+        "p3_thickness": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "p1_closed",
+        "p1_kind",
+        "p1_points",
+        "p2_planar",
+        "p3_thickness"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "compose_rectangular_revolve",
+    "description": "create_sketch_frame -> sketch_rectangle -> revolve_body. pN_ arguments belong to step N. Returns body. Commit with apply_body.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "p1_origin": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "p1_normal": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "p1_x_direction": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "p2_corner1": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "p2_corner2": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "p3_profile": {
+          "type": "integer"
+        },
+        "p3_axis_point": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "p3_axis_direction": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "p3_angle": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "p1_normal",
+        "p1_origin",
+        "p1_x_direction",
+        "p2_corner1",
+        "p2_corner2",
+        "p3_angle",
+        "p3_axis_direction",
+        "p3_axis_point",
+        "p3_profile"
+      ],
+      "additionalProperties": false
+    }
+  }
+]
