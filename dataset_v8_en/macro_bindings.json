@@ -1,0 +1,723 @@
+{
+  "compose_create_body_boolean": [
+    [
+      "create_body",
+      {
+        "axis": "p1_axis",
+        "kind": "p1_kind",
+        "origin": "p1_origin",
+        "size": "p1_size"
+      }
+    ],
+    [
+      "boolean_bodies",
+      {
+        "a": "p2_a",
+        "b": [
+          0,
+          "body"
+        ],
+        "operation": "p2_operation"
+      }
+    ]
+  ],
+  "compose_create_body_mirror_body_boolean": [
+    [
+      "create_body",
+      {
+        "axis": "p1_axis",
+        "kind": "p1_kind",
+        "origin": "p1_origin",
+        "size": "p1_size"
+      }
+    ],
+    [
+      "mirror_body",
+      {
+        "body": [
+          0,
+          "body"
+        ],
+        "normal": "p2_normal",
+        "point": "p2_point"
+      }
+    ],
+    [
+      "boolean_bodies",
+      {
+        "a": "p3_a",
+        "b": [
+          1,
+          "body"
+        ],
+        "operation": "p3_operation"
+      }
+    ]
+  ],
+  "compose_create_body_transform_body_boolean": [
+    [
+      "create_body",
+      {
+        "axis": "p1_axis",
+        "kind": "p1_kind",
+        "origin": "p1_origin",
+        "size": "p1_size"
+      }
+    ],
+    [
+      "transform_body",
+      {
+        "angle": "p2_angle",
+        "axis_direction": "p2_axis_direction",
+        "axis_point": "p2_axis_point",
+        "body": [
+          0,
+          "body"
+        ],
+        "scale": "p2_scale",
+        "translation": "p2_translation"
+      }
+    ],
+    [
+      "boolean_bodies",
+      {
+        "a": "p3_a",
+        "b": [
+          1,
+          "body"
+        ],
+        "operation": "p3_operation"
+      }
+    ]
+  ],
+  "compose_create_sketch_frame_sketch_rectangle_extrude_body_boolean": [
+    [
+      "create_sketch_frame",
+      {
+        "normal": "p1_normal",
+        "origin": "p1_origin",
+        "x_direction": "p1_x_direction"
+      }
+    ],
+    [
+      "sketch_rectangle",
+      {
+        "corner1": "p2_corner1",
+        "corner2": "p2_corner2",
+        "sketch": [
+          0,
+          "sketch"
+        ]
+      }
+    ],
+    [
+      "extrude_body",
+      {
+        "distance": "p3_distance",
+        "profile": "p3_profile",
+        "sketch": [
+          0,
+          "sketch"
+        ]
+      }
+    ],
+    [
+      "boolean_bodies",
+      {
+        "a": "p4_a",
+        "b": [
+          2,
+          "body"
+        ],
+        "operation": "p4_operation"
+      }
+    ]
+  ],
+  "compose_create_sketch_frame_sketch_circle_extrude_body_boolean": [
+    [
+      "create_sketch_frame",
+      {
+        "normal": "p1_normal",
+        "origin": "p1_origin",
+        "x_direction": "p1_x_direction"
+      }
+    ],
+    [
+      "sketch_circle",
+      {
+        "center": "p2_center",
+        "diameter": "p2_diameter",
+        "sketch": [
+          0,
+          "sketch"
+        ]
+      }
+    ],
+    [
+      "extrude_body",
+      {
+        "distance": "p3_distance",
+        "profile": "p3_profile",
+        "sketch": [
+          0,
+          "sketch"
+        ]
+      }
+    ],
+    [
+      "boolean_bodies",
+      {
+        "a": "p4_a",
+        "b": [
+          2,
+          "body"
+        ],
+        "operation": "p4_operation"
+      }
+    ]
+  ],
+  "compose_create_sketch_sketch_circle_extrude_body_boolean": [
+    [
+      "create_sketch",
+      {
+        "offset": "p1_offset",
+        "plane": "p1_plane"
+      }
+    ],
+    [
+      "sketch_circle",
+      {
+        "center": "p2_center",
+        "diameter": "p2_diameter",
+        "sketch": [
+          0,
+          "sketch"
+        ]
+      }
+    ],
+    [
+      "extrude_body",
+      {
+        "distance": "p3_distance",
+        "profile": "p3_profile",
+        "sketch": [
+          0,
+          "sketch"
+        ]
+      }
+    ],
+    [
+      "boolean_bodies",
+      {
+        "a": "p4_a",
+        "b": [
+          2,
+          "body"
+        ],
+        "operation": "p4_operation"
+      }
+    ]
+  ],
+  "compose_create_sketch_sketch_rectangle_extrude_body_boolean": [
+    [
+      "create_sketch",
+      {
+        "offset": "p1_offset",
+        "plane": "p1_plane"
+      }
+    ],
+    [
+      "sketch_rectangle",
+      {
+        "corner1": "p2_corner1",
+        "corner2": "p2_corner2",
+        "sketch": [
+          0,
+          "sketch"
+        ]
+      }
+    ],
+    [
+      "extrude_body",
+      {
+        "distance": "p3_distance",
+        "profile": "p3_profile",
+        "sketch": [
+          0,
+          "sketch"
+        ]
+      }
+    ],
+    [
+      "boolean_bodies",
+      {
+        "a": "p4_a",
+        "b": [
+          2,
+          "body"
+        ],
+        "operation": "p4_operation"
+      }
+    ]
+  ],
+  "compose_fit_point_surface_boolean": [
+    [
+      "fit_point_surface",
+      {
+        "axis": "p1_axis",
+        "kind": "p1_kind",
+        "points": "p1_points",
+        "tolerance": "p1_tolerance"
+      }
+    ],
+    [
+      "boolean_bodies",
+      {
+        "a": "p2_a",
+        "b": [
+          0,
+          "body"
+        ],
+        "operation": "p2_operation"
+      }
+    ]
+  ],
+  "compose_face_thickness": [
+    [
+      "inspect_body_faces",
+      {
+        "body": "p1_body"
+      }
+    ],
+    [
+      "extract_faces",
+      {
+        "body": "p2_body",
+        "faces": "p2_faces"
+      }
+    ],
+    [
+      "thicken_surface",
+      {
+        "surface": [
+          1,
+          "geometry"
+        ],
+        "thickness": "p3_thickness"
+      }
+    ]
+  ],
+  "compose_mirrored_pattern": [
+    [
+      "create_body",
+      {
+        "kind": "p1_kind",
+        "origin": "p1_origin",
+        "size": "p1_size",
+        "axis": "p1_axis"
+      }
+    ],
+    [
+      "pattern_body",
+      {
+        "body": [
+          0,
+          "body"
+        ],
+        "count": "p2_count",
+        "translation": "p2_translation",
+        "axis_point": "p2_axis_point",
+        "axis_direction": "p2_axis_direction",
+        "angle": "p2_angle"
+      }
+    ],
+    [
+      "mirror_body",
+      {
+        "body": [
+          1,
+          "body"
+        ],
+        "point": "p3_point",
+        "normal": "p3_normal"
+      }
+    ],
+    [
+      "boolean_bodies",
+      {
+        "a": "p4_a",
+        "b": [
+          1,
+          "body"
+        ],
+        "operation": "p4_operation"
+      }
+    ],
+    [
+      "boolean_bodies",
+      {
+        "a": [
+          3,
+          "body"
+        ],
+        "b": [
+          2,
+          "body"
+        ],
+        "operation": "p5_operation"
+      }
+    ]
+  ],
+  "compose_circular_loft": [
+    [
+      "create_sketch",
+      {
+        "plane": "p1_plane",
+        "offset": "p1_offset"
+      }
+    ],
+    [
+      "sketch_circle",
+      {
+        "sketch": [
+          0,
+          "sketch"
+        ],
+        "center": "p2_center",
+        "diameter": "p2_diameter"
+      }
+    ],
+    [
+      "create_sketch",
+      {
+        "plane": "p3_plane",
+        "offset": "p3_offset"
+      }
+    ],
+    [
+      "sketch_circle",
+      {
+        "sketch": [
+          2,
+          "sketch"
+        ],
+        "center": "p4_center",
+        "diameter": "p4_diameter"
+      }
+    ],
+    [
+      "loft_body",
+      {
+        "sketches": {
+          "refs": [
+            [
+              0,
+              "sketch"
+            ],
+            [
+              2,
+              "sketch"
+            ]
+          ]
+        },
+        "profiles": "p5_profiles",
+        "ruled": "p5_ruled"
+      }
+    ]
+  ],
+  "compose_constrained_boss": [
+    [
+      "create_sketch",
+      {
+        "plane": "p1_plane",
+        "offset": "p1_offset"
+      }
+    ],
+    [
+      "constrained_circles",
+      {
+        "sketch": [
+          0,
+          "sketch"
+        ],
+        "circles": "p2_circles",
+        "lines": "p2_lines",
+        "constraints": "p2_constraints"
+      }
+    ],
+    [
+      "extrude_body",
+      {
+        "sketch": [
+          0,
+          "sketch"
+        ],
+        "profile": "p3_profile",
+        "distance": "p3_distance"
+      }
+    ],
+    [
+      "boolean_bodies",
+      {
+        "a": "p4_a",
+        "b": [
+          2,
+          "body"
+        ],
+        "operation": "p4_operation"
+      }
+    ]
+  ],
+  "compose_spline_thickness": [
+    [
+      "bspline_surface",
+      {
+        "poles": "p1_poles",
+        "u_degree": "p1_u_degree",
+        "v_degree": "p1_v_degree"
+      }
+    ],
+    [
+      "edit_surface_poles",
+      {
+        "surface": [
+          0,
+          "geometry"
+        ],
+        "edits": "p2_edits"
+      }
+    ],
+    [
+      "thicken_surface",
+      {
+        "surface": [
+          1,
+          "geometry"
+        ],
+        "thickness": "p3_thickness"
+      }
+    ]
+  ],
+  "compose_constrained_rib": [
+    [
+      "create_sketch",
+      {
+        "plane": "p1_plane",
+        "offset": "p1_offset"
+      }
+    ],
+    [
+      "constrained_polygon",
+      {
+        "sketch": [
+          0,
+          "sketch"
+        ],
+        "points": "p2_points",
+        "constraints": "p2_constraints"
+      }
+    ],
+    [
+      "extrude_body",
+      {
+        "sketch": [
+          0,
+          "sketch"
+        ],
+        "profile": "p3_profile",
+        "distance": "p3_distance"
+      }
+    ],
+    [
+      "boolean_bodies",
+      {
+        "a": "p4_a",
+        "b": [
+          2,
+          "body"
+        ],
+        "operation": "p4_operation"
+      }
+    ]
+  ],
+  "compose_section_extrusion": [
+    [
+      "section_plane",
+      {
+        "body": "p1_body",
+        "point": "p1_point",
+        "normal": "p1_normal"
+      }
+    ],
+    [
+      "create_sketch_frame",
+      {
+        "origin": "p2_origin",
+        "normal": "p2_normal",
+        "x_direction": "p2_x_direction"
+      }
+    ],
+    [
+      "curves_to_sketch",
+      {
+        "geometry": [
+          0,
+          "geometry"
+        ],
+        "sketch": [
+          1,
+          "sketch"
+        ]
+      }
+    ],
+    [
+      "extrude_body",
+      {
+        "sketch": [
+          1,
+          "sketch"
+        ],
+        "profile": "p4_profile",
+        "distance": "p4_distance"
+      }
+    ]
+  ],
+  "compose_thread_replacement": [
+    [
+      "delete_faces",
+      {
+        "faces": "p1_faces"
+      }
+    ],
+    [
+      "hole",
+      {
+        "face": "p2_face",
+        "centers": "p2_centers",
+        "diameter": "p2_diameter",
+        "extent": "p2_extent",
+        "depth": "p2_depth"
+      }
+    ],
+    [
+      "thread",
+      {
+        "face": {
+          "hole_from": 1
+        },
+        "nominal_diameter": "p3_nominal_diameter",
+        "pitch": "p3_pitch",
+        "hand": "p3_hand",
+        "length": "p3_length"
+      }
+    ]
+  ],
+  "compose_path_sweep": [
+    [
+      "create_path",
+      {
+        "kind": "p1_kind",
+        "points": "p1_points",
+        "closed": "p1_closed"
+      }
+    ],
+    [
+      "create_sketch_frame",
+      {
+        "origin": "p2_origin",
+        "normal": "p2_normal",
+        "x_direction": "p2_x_direction"
+      }
+    ],
+    [
+      "sketch_circle",
+      {
+        "sketch": [
+          1,
+          "sketch"
+        ],
+        "center": "p3_center",
+        "diameter": "p3_diameter"
+      }
+    ],
+    [
+      "sweep_path",
+      {
+        "sketch": [
+          1,
+          "sketch"
+        ],
+        "profile": "p4_profile",
+        "path": [
+          0,
+          "geometry"
+        ],
+        "frenet": "p4_frenet"
+      }
+    ]
+  ],
+  "compose_patch_thickness": [
+    [
+      "create_path",
+      {
+        "kind": "p1_kind",
+        "points": "p1_points",
+        "closed": "p1_closed"
+      }
+    ],
+    [
+      "patch_surface",
+      {
+        "boundary": [
+          0,
+          "geometry"
+        ],
+        "planar": "p2_planar"
+      }
+    ],
+    [
+      "thicken_surface",
+      {
+        "surface": [
+          1,
+          "geometry"
+        ],
+        "thickness": "p3_thickness"
+      }
+    ]
+  ],
+  "compose_rectangular_revolve": [
+    [
+      "create_sketch_frame",
+      {
+        "origin": "p1_origin",
+        "normal": "p1_normal",
+        "x_direction": "p1_x_direction"
+      }
+    ],
+    [
+      "sketch_rectangle",
+      {
+        "sketch": [
+          0,
+          "sketch"
+        ],
+        "corner1": "p2_corner1",
+        "corner2": "p2_corner2"
+      }
+    ],
+    [
+      "revolve_body",
+      {
+        "sketch": [
+          0,
+          "sketch"
+        ],
+        "profile": "p3_profile",
+        "axis_point": "p3_axis_point",
+        "axis_direction": "p3_axis_direction",
+        "angle": "p3_angle"
+      }
+    ]
+  ]
+}

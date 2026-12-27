@@ -1,0 +1,4 @@
+/work/
+/work.part/
+/payload/*.part
+__pycache__/
